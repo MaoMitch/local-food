@@ -68,6 +68,12 @@ boolean flag. `localfood shop` requires a confirmed menu (run
   [data.gouv.fr](https://www.data.gouv.fr/fr/datasets/calendrier-des-produits-de-saison-pour-les-chefs-fruits-et-legumes-poissons-fromages/)
   under **CC-BY 4.0**. The CSV is fetched once to `data/seasonality.csv`
   (committed) and merged into the hub.
+- `data/cookigram-ingredients.yaml` is a verbatim copy of CookiGram's
+  ingredient database (MIT License, © Pierre Cousin), committed for
+  reproducibility. `scripts/merge-cookigram-ingredients.ts` merges it into
+  the hub (idempotent): new entries are normalized to the canonical French
+  category set, overlapping slugs keep our fields and absorb aliases and
+  nutrition only.
 - The Gram CLI is **GPL-3.0-or-later**. This project invokes it as a separate
   subprocess (`gram build`/`check`/`shop`/`import`); it never links or embeds
   Gram code, and consumes only its JSON output — a process boundary.
@@ -80,4 +86,5 @@ npm test   # node --test; no real gram needed (fake-gram fixtures)
 
 ## Credits
 
+- [CookiGram](https://github.com/CookiGram/cookigram) ingredient DB — MIT License, © Pierre Cousin. 411 ingredients merged into `data/ingredients.yaml` (verbatim copy kept at `data/cookigram-ingredients.yaml`).
 - [htmx](https://htmx.org) v2 — MIT License, © the htmx.org project. Bundled unmodified at `src/web/public/htmx.min.js` (source: https://unpkg.com/htmx.org@2/dist/htmx.min.js).

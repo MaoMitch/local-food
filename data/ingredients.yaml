@@ -4,16 +4,85 @@ ingredients:
     season:
       months:
         - 11
-    category: Cheese
+    category: Crèmerie
   abricot:
     name: Abricot
     season:
       months:
         - 6
         - 7
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Apricot
+  abricot-sec:
+    name: Abricots secs
+    aliases:
+      - abricots secs
+    category: Fruits et légumes
+  agneau-hache:
+    name: Agneau haché
+    aliases:
+      - viande d'agneau hachée
+    category: Viandes et poissons
+  ail:
+    name: Ail
+    aliases:
+      - gousse d'ail
+      - gousses d'ail
+      - gousses d'ail entières
+    category: Fruits et légumes
+    nutrition:
+      calories: 131
+      carbs: 23.5
+      fat: 0.5
+      protein: 6.4
+  ail-des-ours:
+    name: Ail des ours
+    aliases:
+      - feuilles d'ail des ours
+    category: Fruits et légumes
+  ail-en-poudre:
+    name: Ail en poudre
+    category: Condiments
+    nutrition:
+      calories: 331
+      carbs: 64
+      fat: 0.7
+      protein: 16.5
+  ailes-de-poulet:
+    name: Ailes de poulet
+    category: Viandes et poissons
+  amande-en-poudre:
+    name: Amandes en poudre
+    aliases:
+      - amandes en poudre
+      - poudre d'amandes
+    category: Épicerie
+    nutrition:
+      calories: 634
+      carbs: 5.4
+      fat: 55.8
+      protein: 21.9
+  amandes:
+    name: Amandes
+    aliases:
+      - amande
+      - amandes émondées
+      - amandes décortiquées
+    category: Épicerie
+  amandes-effilees:
+    name: Amandes effilées
+    aliases:
+      - amandes en lamelles
+    category: Épicerie
+    nutrition:
+      calories: 600
+      protein: 21
+      carbs: 6
+      fat: 54
+  amaretto:
+    name: Amaretto
+    category: Boissons
   anchois:
     name: Anchois
     season:
@@ -21,15 +90,33 @@ ingredients:
         - 8
         - 9
         - 10
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Anchovy
+      - anchois à l'huile
+      - filet d'anchois
+      - filets d'anchois
+  aneth:
+    name: Aneth
+    category: Condiments
+    nutrition:
+      calories: 43
+      protein: 3.5
+      carbs: 7
+      fat: 1.1
+  artichaut:
+    name: Cœurs d'artichaut
+    aliases:
+      - cœur d'artichaut
+      - cœurs d'artichaut
+      - artichauts
+    category: Fruits et légumes
   artichaut-poivrade:
     name: Artichaut poivrade
     season:
       months:
         - 4
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Poivrade artichoke
   artichaut-violet:
@@ -37,7 +124,7 @@ ingredients:
     season:
       months:
         - 5
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Purple artichoke
   asperge-verte:
@@ -46,35 +133,95 @@ ingredients:
       months:
         - 4
         - 5
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Green asparagus
+  asperges:
+    name: Asperges
+    aliases:
+      - asperges vertes
+      - pointes d'asperges
+    category: Fruits et légumes
+    nutrition:
+      calories: 20
+      protein: 2.2
+      carbs: 3.9
+      fat: 0.1
   aubergine:
     name: Aubergine
     season:
       months:
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Aubergine (eggplant)
+      - aubergines
+    nutrition:
+      calories: 21
+      carbs: 2.5
+      fat: 0.2
+      protein: 0.9
   aubergine-graffiti:
     name: Aubergine graffiti
     season:
       months:
         - 7
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Graffiti aubergine
+  avocat:
+    name: Avocat
+    aliases:
+      - avocats
+      - dés d'avocat
+    category: Fruits et légumes
+  bacon:
+    name: Bacon
+    aliases:
+      - bacon en dés
+    category: Viandes et poissons
+  badiane:
+    name: Badiane
+    aliases:
+      - anis étoilé
+      - étoiles de badiane
+    category: Condiments
+    nutrition:
+      calories: 337
+      protein: 17.6
+      carbs: 50
+      fat: 15.9
+  banane:
+    name: Banane
+    aliases:
+      - bananes
+    category: Fruits et légumes
+    nutrition:
+      calories: 89
+      protein: 1.1
+      carbs: 22.8
+      fat: 0.3
   bar:
     name: Bar
     season:
       months:
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - European seabass
+  basilic-frais:
+    name: Basilic frais
+    aliases:
+      - basilic
+      - basilic séché
+    category: Fruits et légumes
+    nutrition:
+      calories: 23
+      protein: 3.2
+      carbs: 2.7
+      fat: 0.6
   baudroie:
     name: Baudroie
     season:
@@ -91,7 +238,7 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Monkfish (anglerfish)
   beaufort:
@@ -102,29 +249,98 @@ ingredients:
         - 3
         - 11
         - 12
-    category: Cheese
+    category: Crèmerie
+  bechamel:
+    name: Béchamel
+    aliases:
+      - sauce béchamel
+    category: Crèmerie
+    nutrition:
+      calories: 135
+      protein: 3.5
+      carbs: 9.5
+      fat: 9
   bergamote:
     name: Bergamote
     season:
       months:
         - 1
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Bergamot orange
+  betterave:
+    name: Betterave
+    aliases:
+      - betteraves
+    category: Fruits et légumes
   betterave-chioggia:
     name: Betterave Chioggia
     season:
       months:
         - 2
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Chioggia beetroot
+  beurre-de-cacahuete:
+    name: Beurre de cacahuète
+    aliases:
+      - beurre de cacahouète
+      - peanut butter
+    category: Épicerie
+  beurre-demi-sel:
+    name: Beurre demi-sel
+    category: Crèmerie
+    nutrition:
+      calories: 751
+      carbs: 0.7
+      fat: 82.5
+      protein: 0.8
+  beurre-doux:
+    name: Beurre doux
+    aliases:
+      - beurre
+    category: Crèmerie
+    nutrition:
+      calories: 751
+      carbs: 0.7
+      fat: 82.5
+      protein: 0.8
+  bicarbonate-de-sodium:
+    name: Bicarbonate de sodium
+    category: Épicerie sucrée
+  biere-brune:
+    name: Bière brune
+    aliases:
+      - bière ambrée
+      - bière trappiste
+      - bière
+    category: Boissons
+    nutrition:
+      calories: 45
+      protein: 0.5
+      carbs: 3.5
+      fat: 0
+  biscuits-a-la-cuillere:
+    name: Biscuits à la cuillère
+    aliases:
+      - biscuit à la cuillère
+    category: Épicerie sucrée
+  biscuits-cacao-fourres-creme:
+    name: Biscuits cacao fourrés crème
+    category: Épicerie sucrée
+  blancs-d-oeufs:
+    name: Blancs d'œufs
+    aliases:
+      - blanc d'œuf
+      - blancs d'œufs
+      - blanc d'oeuf
+    category: Crèmerie
   blette:
     name: Blette
     season:
       months:
         - 4
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Swiss chard
   bleu-d-auvergne:
@@ -138,13 +354,65 @@ ingredients:
         - 8
         - 9
         - 10
-    category: Cheese
+    category: Crèmerie
   bleu-de-gex:
     name: Bleu de Gex
     season:
       months:
         - 1
-    category: Cheese
+    category: Crèmerie
+  boeuf-hache:
+    name: Bœuf haché
+    aliases:
+      - bœuf haché
+      - viande de bœuf hachée
+    category: Viandes et poissons
+  boisson-proteinee-chocolat:
+    name: Boisson protéinée chocolat
+    category: Crèmerie
+  bouillon-dashi:
+    name: Bouillon dashi
+    aliases:
+      - dashi
+    category: Condiments
+  bouillon-de-boeuf:
+    name: Bouillon de boeuf
+    aliases:
+      - bouillon de bœuf
+    category: Épicerie salée
+    nutrition:
+      calories: 7
+      protein: 0.8
+      carbs: 0.5
+      fat: 0.2
+  bouillon-de-legumes:
+    name: Bouillon de légumes
+    aliases:
+      - bouillon de légumes réservé
+    category: Épicerie salée
+    nutrition:
+      calories: 15
+      protein: 0.5
+      carbs: 2.5
+      fat: 0.3
+  bouillon-de-volaille:
+    name: Bouillon de volaille
+    aliases:
+      - bouillon de poulet
+    category: Condiments
+    nutrition:
+      calories: 7
+      protein: 0.8
+      carbs: 0.4
+      fat: 0.2
+  bouquet-garni:
+    name: Bouquet garni
+    category: Fruits et légumes
+    nutrition:
+      calories: 10
+      carbs: 1.5
+      fat: 0.2
+      protein: 0.5
   brie-de-meaux:
     name: Brie de Meaux
     season:
@@ -154,28 +422,42 @@ ingredients:
         - 6
         - 10
         - 12
-    category: Cheese
+    category: Crèmerie
   brillat-savarin:
     name: Brillat-Savarin
     season:
       months:
         - 1
         - 12
-    category: Cheese
+    category: Crèmerie
+  briochette:
+    name: Briochettes
+    aliases:
+      - briochettes
+    category: Boulangerie
   brocciu:
     name: Brocciu
     season:
       months:
         - 2
-    category: Cheese
+    category: Crèmerie
   brocoli:
     name: Brocoli
     season:
       months:
         - 9
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Broccoli
+      - brocolis
+    nutrition:
+      calories: 35
+      carbs: 2.4
+      fat: 0.6
+      protein: 3.1
+  burrata:
+    name: Burrata
+    category: Crèmerie
   cabecou:
     name: Cabécou
     season:
@@ -183,7 +465,33 @@ ingredients:
         - 3
         - 4
         - 5
-    category: Cheese
+    category: Crèmerie
+  cacahuetes:
+    name: Cacahuètes
+    aliases:
+      - cacahuète
+      - cacahuètes crues
+    category: Épicerie
+  cacahuetes-grillees:
+    name: Cacahuètes grillées
+    aliases:
+      - cacahuètes torréfiées
+    category: Épicerie
+  cacao-en-poudre:
+    name: Cacao en poudre non sucré
+    aliases:
+      - cacao amer
+    category: Épicerie sucrée
+    nutrition:
+      calories: 228
+      carbs: 14
+      fat: 14
+      protein: 20
+  cafe:
+    name: Café
+    aliases:
+      - café fort
+    category: Boissons
   calmar:
     name: Calmar
     season:
@@ -196,22 +504,75 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Squid
+  cannelle:
+    name: Cannelle en poudre
+    aliases:
+      - cannelle en poudre
+      - bâton de cannelle
+      - bâtons de cannelle
+    category: Condiments
+    nutrition:
+      calories: 261
+      carbs: 56.1
+      fat: 1.2
+      protein: 4
+  cannelloni:
+    name: Cannelloni secs
+    aliases:
+      - cannellonis
+      - tubes de cannelloni
+    category: Épicerie
   cantal:
     name: Cantal
     season:
       months:
         - 9
-    category: Cheese
+    category: Crèmerie
   cantal-entre-deux:
     name: Cantal entre-deux
     season:
       months:
         - 6
         - 8
-    category: Cheese
+    category: Crèmerie
+  capres:
+    name: Câpres
+    category: Condiments
+    nutrition:
+      calories: 23
+      protein: 2.4
+      carbs: 4.9
+      fat: 0.9
+  caramel-beurre-sale:
+    name: Sauce caramel au beurre salé
+    aliases:
+      - sauce caramel au beurre salé
+    category: Épicerie sucrée
+  caramel-liquide:
+    name: Caramel liquide
+    aliases:
+      - caramel
+    category: Épicerie sucrée
+    nutrition:
+      calories: 310
+      carbs: 77
+      fat: 0.1
+      protein: 0
+  carcasse-de-poulet:
+    name: Carcasse de poulet cuit
+    aliases:
+      - carcasse de poulet cuit
+      - carcasse d'un petit poulet cuit
+    category: Viandes et poissons
+  cardamome:
+    name: Cardamome
+    aliases:
+      - cardamome moulue
+      - graines de cardamome
+    category: Condiments
   cardine:
     name: Cardine
     season:
@@ -228,7 +589,7 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Megrim
   cardon:
@@ -237,16 +598,26 @@ ingredients:
       months:
         - 11
         - 12
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Cardoon
+  carotte:
+    name: Carottes
+    aliases:
+      - carottes
+    category: Fruits et légumes
+    nutrition:
+      calories: 40
+      carbs: 7.6
+      fat: 0.3
+      protein: 0.8
   carotte-primeur:
     name: Carotte primeur
     season:
       months:
         - 4
         - 5
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - New carrot
   carotte-violette:
@@ -254,7 +625,7 @@ ingredients:
     season:
       months:
         - 2
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Purple carrot
   cassis:
@@ -263,9 +634,20 @@ ingredients:
       months:
         - 7
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Blackcurrant
+  celeri:
+    name: Céleri
+    aliases:
+      - branche de céleri
+      - branches de céleri
+    category: Fruits et légumes
+    nutrition:
+      calories: 18
+      protein: 1.2
+      carbs: 3.5
+      fat: 0.2
   celeri-branche:
     name: Céleri branche
     season:
@@ -273,7 +655,7 @@ ingredients:
         - 2
         - 9
         - 10
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Celery
   celeri-rave:
@@ -281,30 +663,60 @@ ingredients:
     season:
       months:
         - 1
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Celeriac
+  cepes:
+    name: Cèpes
+    aliases:
+      - cèpes séchés
+      - bolets
+    category: Fruits et légumes
+    nutrition:
+      calories: 28
+      protein: 3.1
+      carbs: 2.2
+      fat: 0.4
+  cerfeuil:
+    name: Cerfeuil frais
+    aliases:
+      - cerfeuil frais
+    category: Fruits et légumes
+    nutrition:
+      calories: 237
+      protein: 23
+      carbs: 49
+      fat: 3.9
   cerise:
     name: Cerise
     season:
       months:
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Cherry
+      - cerises
+    nutrition:
+      calories: 63
+      carbs: 13
+      fat: 0.2
+      protein: 1.1
+  chaat-masala:
+    name: Chaat masala
+    category: Condiments
   chabichou-du-poitou:
     name: Chabichou du Poitou
     season:
       months:
         - 4
         - 5
-    category: Cheese
+    category: Crèmerie
   champignon-cepe:
     name: Champignon cèpe
     season:
       months:
         - 11
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Porcini mushroom (cep)
   champignon-girolle:
@@ -313,24 +725,64 @@ ingredients:
       months:
         - 9
         - 10
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Chanterelle mushroom
+  champignons:
+    name: Champignons de Paris
+    aliases:
+      - champignon
+      - champignons de Paris frais
+    category: Fruits et légumes
+  champignons-de-paris:
+    name: Champignons de Paris
+    aliases:
+      - champignon de paris
+      - champignons de Paris blancs
+      - champignons de paris blancs
+    category: Fruits et légumes
+    nutrition:
+      calories: 22
+      carbs: 1.4
+      fat: 0.4
+      protein: 2.5
   chaource:
     name: Chaource
     season:
       months:
         - 7
-    category: Cheese
+    category: Crèmerie
+  chapelure:
+    name: Chapelure
+    category: Épicerie salée
+    nutrition:
+      calories: 360
+      protein: 12
+      carbs: 72
+      fat: 2
   chataigne:
     name: Châtaigne
     season:
       months:
         - 10
         - 11
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Chestnut
+  chataignes:
+    name: Châtaignes
+    aliases:
+      - châtaignes cuites
+      - marrons
+    category: Épicerie
+    nutrition:
+      calories: 213
+      protein: 2.4
+      carbs: 45
+      fat: 2.2
+  cheddar:
+    name: Cheddar
+    category: Crèmerie
   chinchard:
     name: Chinchard
     season:
@@ -340,15 +792,45 @@ ingredients:
         - 4
         - 5
         - 6
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Horse mackerel
+  chirashi-sushi-mix:
+    name: Chirashi sushi mix
+    aliases:
+      - chirashi mix
+    category: Condiments
+  chocolat-noir:
+    name: Chocolat noir
+    aliases:
+      - copeaux de chocolat
+    category: Épicerie sucrée
+    nutrition:
+      calories: 598
+      carbs: 46
+      fat: 43
+      protein: 7.8
+  chorizo:
+    name: Chorizo
+    aliases:
+      - chorizo doux
+    category: Viandes et poissons
+    nutrition:
+      calories: 455
+      protein: 24
+      carbs: 2
+      fat: 38
+  chou-blanc:
+    name: Chou blanc
+    aliases:
+      - chou blanc émincé
+    category: Fruits et légumes
   chou-de-bruxelles:
     name: Chou de Bruxelles
     season:
       months:
         - 2
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Brussels sprouts
   chou-fleur:
@@ -356,15 +838,20 @@ ingredients:
     season:
       months:
         - 3
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Cauliflower
+    nutrition:
+      calories: 25
+      carbs: 2.4
+      fat: 0.3
+      protein: 1.9
   chou-frise:
     name: Chou frisé
     season:
       months:
         - 1
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Savoy cabbage
   chou-kale:
@@ -372,7 +859,7 @@ ingredients:
     season:
       months:
         - 1
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Kale
   chou-romanesco:
@@ -380,7 +867,7 @@ ingredients:
     season:
       months:
         - 9
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Romanesco
   chou-rouge:
@@ -388,25 +875,99 @@ ingredients:
     season:
       months:
         - 11
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Red cabbage
+  ciboulette:
+    name: Ciboulette fraîche
+    aliases:
+      - ciboulette fraîche
+    category: Fruits et légumes
+  cinq-epices:
+    name: Cinq-épices
+    aliases:
+      - poudre cinq épices
+    category: Condiments
+    nutrition:
+      calories: 290
+      protein: 10
+      carbs: 45
+      fat: 8
   citron:
     name: Citron
     season:
       months:
         - 3
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Lemon
+      - jus de citron
+      - zeste de citron
+    nutrition:
+      calories: 29
+      protein: 1.1
+      carbs: 9.3
+      fat: 0.3
+  citron-confit:
+    name: Citron confit
+    aliases:
+      - citrons confits
+    category: Épicerie
+  citron-vert-non-traite:
+    name: Citron vert non traité
+    aliases:
+      - citron vert (zeste)
+    category: Fruits et légumes
+  citronnelle:
+    name: Citronnelle
+    aliases:
+      - tiges de citronnelle
+      - bâtons de citronnelle
+    category: Fruits et légumes
+    nutrition:
+      calories: 99
+      protein: 1.8
+      carbs: 25.3
+      fat: 0.5
+  cives:
+    name: Cives
+    aliases:
+      - cive
+      - ciboule antillaise
+    category: Fruits et légumes
   clementine:
     name: Clémentine
     season:
       months:
         - 11
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Clementine
+  clou-de-girofle:
+    name: Clous de girofle
+    category: Condiments
+  clous-de-girofle:
+    name: Clous de girofle
+    category: Herbes et épices
+  coeurs-de-canard:
+    name: Cœurs de canard
+    aliases:
+      - cœurs de canard
+      - coeur de canard
+    category: Viandes et poissons
+  cognac:
+    name: Cognac
+    aliases:
+      - armagnac
+    category: Boissons
+    nutrition:
+      calories: 231
+      protein: 0
+      carbs: 0.1
+      fat: 0
+  compote-de-pommes:
+    name: Compote de pommes
+    category: Fruits et légumes
   comte:
     name: Comté
     season:
@@ -415,14 +976,14 @@ ingredients:
         - 4
         - 5
         - 7
-    category: Cheese
+    category: Crèmerie
   comte-jeune:
     name: Comté jeune
     season:
       months:
         - 6
         - 8
-    category: Cheese
+    category: Crèmerie
   comte-vieux:
     name: Comté vieux
     season:
@@ -433,7 +994,22 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Cheese
+    category: Crèmerie
+  concentre-de-tomate:
+    name: Concentré de tomate
+    aliases:
+      - concentré de tomates
+    category: Condiments
+    nutrition:
+      calories: 96
+      carbs: 14.8
+      fat: 0.6
+      protein: 4.8
+  concombre:
+    name: Concombre
+    aliases:
+      - concombre frais
+    category: Fruits et légumes
   congre:
     name: Congre
     season:
@@ -445,16 +1021,52 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Conger eel
+  coriandre-fraiche:
+    name: Coriandre fraîche
+    aliases:
+      - feuilles de coriandre fraîche
+    category: Herbes et épices
+    nutrition:
+      calories: 28
+      carbs: 1.9
+      fat: 0.5
+      protein: 2.1
+  coriandre-moulue:
+    name: Coriandre moulue
+    aliases:
+      - graines de coriandre moulues
+    category: Épicerie salée
+    nutrition:
+      calories: 298
+      protein: 12
+      carbs: 55
+      fat: 17.8
+  cote-de-boeuf:
+    name: Côte de bœuf
+    aliases:
+      - côte de bœuf
+      - rib steak
+    category: Viandes et poissons
+  coulis-de-tomate:
+    name: Coulis de tomate
+    aliases:
+      - coulis de tomates
+    category: Épicerie
+    nutrition:
+      calories: 29
+      carbs: 5
+      fat: 0.2
+      protein: 1.4
   courge:
     name: Courge
     season:
       months:
         - 9
         - 12
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Squash
   courge-butternut:
@@ -465,16 +1077,32 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Butternut squash
+      - butternut
+    nutrition:
+      calories: 45
+      carbs: 9.6
+      fat: 0.1
+      protein: 1
+  courgette:
+    name: Courgette
+    aliases:
+      - courgettes
+    category: Fruits et légumes
+    nutrition:
+      calories: 17
+      carbs: 1.8
+      fat: 0.3
+      protein: 1.2
   courgette-fleur:
     name: Courgette fleur
     season:
       months:
         - 5
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Courgette flower
   courgette-longue:
@@ -482,15 +1110,60 @@ ingredients:
     season:
       months:
         - 7
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Long courgette (zucchini)
+  crabe:
+    name: Crabe
+    aliases:
+      - chair de crabe
+    category: Viandes et poissons
+  creme:
+    name: Crème
+    category: Crèmerie
+  creme-de-coco:
+    name: Crème de coco
+    category: Boissons
+  creme-fraiche-epaisse:
+    name: Crème fraîche épaisse
+    aliases:
+      - crème épaisse
+      - crème fraîche
+    category: Crèmerie
+    nutrition:
+      calories: 292
+      carbs: 3
+      fat: 30
+      protein: 2.2
+  creme-fraiche-liquide:
+    name: Crème fraîche liquide
+    aliases:
+      - crème liquide
+      - crème fraîche liquide entière
+    category: Crèmerie
+    nutrition:
+      calories: 292
+      carbs: 3
+      fat: 30
+      protein: 2.2
+  crevettes:
+    name: Crevettes
+    aliases:
+      - crevettes crues
+      - gambas
+      - gambas crues
+    category: Viandes et poissons
+    nutrition:
+      calories: 95
+      protein: 20
+      carbs: 0.5
+      fat: 1.5
   crosne:
     name: Crosne
     season:
       months:
         - 1
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Chinese artichoke (crosne)
   crottin-de-chavignol:
@@ -502,7 +1175,121 @@ ingredients:
         - 7
         - 8
         - 9
-    category: Cheese
+    category: Crèmerie
+  crottin-de-chevre:
+    name: Crottin de chèvre
+    aliases:
+      - fromage de chèvre
+    category: Crèmerie
+    nutrition:
+      calories: 320
+      protein: 21
+      carbs: 1.5
+      fat: 26
+  croutons:
+    name: Croûtons
+    aliases:
+      - croûtons dorés
+      - croûtons de pain
+    category: Épicerie
+  cube-de-bouillon:
+    name: Cube de bouillon
+    aliases:
+      - cubes de bouillon
+    category: Condiments
+    nutrition:
+      calories: 235
+      carbs: 20
+      fat: 12
+      protein: 8
+  cube-de-bouillon-de-boeuf:
+    name: Cube de bouillon de boeuf
+    aliases:
+      - cube de bouillon de bœuf
+    category: Épicerie salée
+    nutrition:
+      calories: 240
+      protein: 12
+      carbs: 18
+      fat: 12
+  cube-de-bouillon-de-legumes:
+    name: Cube de bouillon de légumes
+    aliases:
+      - cubes de bouillon de légumes
+    category: Condiments
+    nutrition:
+      calories: 230
+      carbs: 20
+      fat: 12
+      protein: 8
+  cube-de-bouillon-de-volaille:
+    name: Cube de bouillon de volaille
+    aliases:
+      - bouillon de volaille en cube
+      - cube de bouillon de volaille dégraissé
+      - cubes de bouillon de volaille
+    category: Condiments
+    nutrition:
+      calories: 240
+      carbs: 20
+      fat: 12
+      protein: 12
+  cuisse-de-poulet:
+    name: Cuisses de poulet
+    aliases:
+      - cuisses de poulet
+      - hauts de cuisse de poulet
+    category: Viandes et poissons
+    nutrition:
+      calories: 180
+      carbs: 0
+      fat: 11.5
+      protein: 19
+  cumin:
+    name: Cumin
+    aliases:
+      - cumin en poudre
+      - cumin moulu
+    category: Épicerie salée
+    nutrition:
+      calories: 375
+      protein: 17.8
+      carbs: 44.2
+      fat: 22.3
+  curcuma:
+    name: Curcuma
+    aliases:
+      - curcuma en poudre
+    category: Condiments
+    nutrition:
+      calories: 312
+      carbs: 58.2
+      fat: 3.3
+      protein: 7.8
+  curry-en-poudre:
+    name: Curry en poudre
+    aliases:
+      - curry
+    category: Herbes et épices
+    nutrition:
+      calories: 337
+      carbs: 32.2
+      fat: 13.8
+      protein: 12.7
+  dashi-en-poudre:
+    name: Dashi en poudre
+    aliases:
+      - poudre de dashi
+    category: Condiments
+  dattes:
+    name: Dattes
+    aliases:
+      - datte
+      - dattes dénoyautées
+    category: Fruits et légumes
+  daurade:
+    name: Daurade
+    category: Viandes et poissons
   dorade-grise:
     name: Dorade grise
     season:
@@ -517,9 +1304,54 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Black seabream
+  eau:
+    name: Eau
+    category: Boissons
+    nutrition:
+      calories: 0
+      carbs: 0
+      fat: 0
+      protein: 0
+  eau-de-fleur-d-oranger:
+    name: Eau de fleur d'oranger
+    category: Boissons
+  echalote:
+    name: Échalote
+    aliases:
+      - échalotes
+    category: Fruits et légumes
+    nutrition:
+      calories: 72
+      carbs: 14.5
+      fat: 0.1
+      protein: 2.5
+  echalotes-frites:
+    name: Échalotes frites
+    aliases:
+      - échalote frite
+      - oignons frits
+    category: Condiments
+    nutrition:
+      calories: 550
+      protein: 6
+      carbs: 45
+      fat: 38
+  echine-de-porc:
+    name: Échine de porc
+    category: Viandes et poissons
+    nutrition:
+      calories: 245
+      protein: 19.5
+      carbs: 0
+      fat: 18.5
+  eclats-de-nori-tempura:
+    name: Éclats de nori tempura
+    aliases:
+      - nori tempura
+    category: Épicerie salée
   eglefin:
     name: Églefin
     season:
@@ -536,7 +1368,7 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Haddock
   emmental:
@@ -544,14 +1376,22 @@ ingredients:
     season:
       months:
         - 5
-    category: Cheese
+    category: Crèmerie
+  emmental-rape:
+    name: Emmental râpé
+    category: Crèmerie
+    nutrition:
+      calories: 380
+      carbs: 0.5
+      fat: 29.5
+      protein: 28.5
   endive:
     name: Endive
     season:
       months:
         - 3
         - 4
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Belgian endive
   endive-rouge:
@@ -559,32 +1399,173 @@ ingredients:
     season:
       months:
         - 1
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Red endive
+  epaule-de-porc:
+    name: Épaule de porc
+    aliases:
+      - palette de porc
+      - pork shoulder
+    category: Viandes et poissons
+  epices-a-colombo:
+    name: Épices à colombo
+    category: Herbes et épices
+  epices-cajun:
+    name: Épices cajun
+    aliases:
+      - mélange cajun
+    category: Condiments
+    nutrition:
+      calories: 280
+      protein: 10
+      carbs: 50
+      fat: 5
+  epinards:
+    name: Épinards frais
+    aliases:
+      - épinards frais
+      - épinards surgelés
+      - pousses d'épinards
+    category: Fruits et légumes
+    nutrition:
+      calories: 23
+      carbs: 1.5
+      fat: 0.4
+      protein: 2.9
+  estragon:
+    name: Estragon frais
+    aliases:
+      - estragon frais
+    category: Condiments
+    nutrition:
+      calories: 295
+      protein: 23
+      carbs: 50
+      fat: 7.2
+  extrait-de-vanille:
+    name: Extrait naturel de vanille
+    aliases:
+      - extrait naturel de vanille
+    category: Épicerie sucrée
+    nutrition:
+      calories: 288
+      carbs: 12.7
+      fat: 0.1
+      protein: 0.1
+  farfalle:
+    name: Farfalle
+    category: Épicerie
+    nutrition:
+      calories: 355
+      carbs: 72
+      fat: 1.5
+      protein: 12.5
   farine:
     name: Farine
-    category: Céréales
+    category: Épicerie
     nutrition:
       calories: 364
       protein: 10.3
       carbs: 76.3
       fat: 1
+    aliases:
+      - farine de blé
+  farine-avec-levure-incorporee:
+    name: Farine avec levure incorporée
+    aliases:
+      - self-raising flour
+    category: Épicerie
+  farine-d-epeautre:
+    name: Farine d'épeautre
+    category: Épicerie
+  farine-de-mais-precuite:
+    name: Farine de maïs précuite
+    aliases:
+      - masarepa
+    category: Épicerie
+  farine-de-pois-chiches:
+    name: Farine de pois chiches
+    aliases:
+      - besan
+    category: Épicerie
+  farine-de-pomme-de-terre:
+    name: Farine de pomme de terre
+    category: Épicerie
+  farine-de-riz:
+    name: Farine de riz
+    aliases:
+      - rice flour
+    category: Épicerie
+  faux-filet:
+    name: Faux-filet de bœuf
+    aliases:
+      - faux-filet de bœuf
+      - faux-filets
+      - entrecôte
+      - steak de bœuf
+    category: Viandes et poissons
+    nutrition:
+      calories: 155
+      protein: 22
+      carbs: 0
+      fat: 7.5
   fenouil:
     name: Fenouil
     season:
       months:
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Fennel
+      - bulbe de fenouil
+    nutrition:
+      calories: 31
+      protein: 1.2
+      carbs: 7.3
+      fat: 0.2
+  fenugrec:
+    name: Fenugrec
+    aliases:
+      - feuilles de fenugrec séchées
+    category: Herbes et épices
+  feta:
+    name: Feta
+    aliases:
+      - feta AOP
+      - fromage feta
+    category: Crèmerie
+  feuille-de-combava:
+    name: Feuilles de combava
+    aliases:
+      - feuilles de combava
+      - feuilles de kaffir
+      - feuille de kaffir
+    category: Herbes et épices
+  feuilles-de-curry:
+    name: Feuilles de curry
+    aliases:
+      - feuille de curry
+      - feuilles de curry fraîches
+    category: Herbes et épices
+  feuilles-de-lasagne:
+    name: Feuilles de lasagne
+    aliases:
+      - pâte sèche à lasagne
+      - lasagnes
+    category: Épicerie salée
+    nutrition:
+      calories: 350
+      protein: 12
+      carbs: 70
+      fat: 1.5
   feve:
     name: Fève
     season:
       months:
         - 4
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Broad bean (fava bean)
   figue:
@@ -593,15 +1574,95 @@ ingredients:
       months:
         - 7
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Fig
+  filet-de-poisson:
+    name: Filets de poisson
+    aliases:
+      - filets de poisson blanc
+      - filets de poisson
+      - filets de merlan
+      - colin d'Alaska
+      - colin d’alaska
+    category: Viandes et poissons
+    nutrition:
+      calories: 80
+      protein: 17.5
+      carbs: 0
+      fat: 1
+  filet-de-poulet:
+    name: Filet de poulet
+    aliases:
+      - filets de poulet
+      - escalopes de poulet
+      - escalope de poulet
+      - suprême de poulet
+      - suprêmes de poulet
+    category: Viandes et poissons
+    nutrition:
+      calories: 110
+      carbs: 0
+      fat: 1.2
+      protein: 23.9
+  filet-mignon-de-porc:
+    name: Filet mignon de porc
+    aliases:
+      - filet mignon
+    category: Viandes et poissons
+    nutrition:
+      calories: 120
+      carbs: 0
+      fat: 3.5
+      protein: 22
+  flocons-d-algue:
+    name: Flocons d'algue
+    aliases:
+      - seaweed flakes
+    category: Épicerie salée
+  flocons-d-avoine:
+    name: Flocons d'avoine
+    aliases:
+      - flocon d'avoine
+      - rolled oats
+    category: Épicerie
+  flocons-de-bonite:
+    name: Flocons de bonite séchée
+    aliases:
+      - bonite séchée
+      - bonite séché
+      - bonito flakes
+    category: Viandes et poissons
+  flocons-de-piment:
+    name: Flocons de piment
+    aliases:
+      - piment en flocons
+      - flocons de piment rouge
+    category: Condiments
+  fond-de-legumes:
+    name: Fond de légumes
+    category: Condiments
+    nutrition:
+      calories: 180
+      carbs: 25
+      fat: 5
+      protein: 6
+  fond-de-viande:
+    name: Fond de viande
+    aliases:
+      - fond de veau
+    category: Condiments
+    nutrition:
+      calories: 190
+      carbs: 20
+      fat: 6
+      protein: 10
   fondue-suisse:
     name: Fondue suisse
     season:
       months:
         - 1
-    category: Cheese
+    category: Crèmerie
   fourme-d-ambert:
     name: Fourme d'Ambert
     season:
@@ -609,14 +1670,19 @@ ingredients:
         - 1
         - 9
         - 10
-    category: Cheese
+    category: Crèmerie
+  fraise:
+    name: Fraise
+    aliases:
+      - fraises
+    category: Fruits et légumes
   fraise-demoiselle:
     name: Fraise Demoiselle
     season:
       months:
         - 4
         - 5
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Demoiselle strawberry
   fraise-gariguette:
@@ -625,7 +1691,7 @@ ingredients:
       months:
         - 4
         - 5
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Gariguette strawberry
   framboise:
@@ -635,9 +1701,198 @@ ingredients:
         - 6
         - 7
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Raspberry
+  fromage-cottage:
+    name: Fromage cottage
+    aliases:
+      - cottage cheese
+    category: Crèmerie
+  fromage-frais:
+    name: Fromage frais
+    category: Crèmerie
+  fromage-frais-philadelphia:
+    name: Fromage frais Philadelphia
+    aliases:
+      - fromage blanc Philadelphia
+      - Philadelphia nature
+    category: Crèmerie
+    nutrition:
+      calories: 225
+      carbs: 4.1
+      fat: 21.5
+      protein: 5.4
+  fromage-rape:
+    name: Fromage râpé
+    category: Crèmerie
+    nutrition:
+      calories: 380
+      protein: 26
+      carbs: 1
+      fat: 30
+  fruits-secs:
+    name: Fruits secs variés
+    aliases:
+      - fruits secs variés
+      - raisins secs
+    category: Épicerie
+    nutrition:
+      calories: 450
+      protein: 8
+      carbs: 55
+      fat: 22
+  fumet-de-poisson:
+    name: Fumet de poisson
+    category: Condiments
+  furikake:
+    name: Furikake
+    category: Épicerie salée
+  galettes-de-riz:
+    name: Galettes de riz
+    aliases:
+      - feuilles de riz
+    category: Épicerie salée
+    nutrition:
+      calories: 350
+      protein: 3
+      carbs: 83
+      fat: 0.5
+  garam-masala:
+    name: Garam masala
+    aliases:
+      - garam masala en poudre
+    category: Condiments
+    nutrition:
+      calories: 379
+      protein: 13
+      carbs: 45
+      fat: 15
+  ghee:
+    name: Ghee
+    aliases:
+      - beurre clarifié
+    category: Crèmerie
+    nutrition:
+      calories: 900
+      protein: 0
+      carbs: 0
+      fat: 99.5
+  gingembre:
+    name: Gingembre
+    aliases:
+      - gingembre frais
+    category: Fruits et légumes
+    nutrition:
+      calories: 80
+      carbs: 15.8
+      fat: 0.8
+      protein: 1.8
+  gingembre-en-poudre:
+    name: Gingembre en poudre
+    category: Herbes et épices
+  gingembre-marine:
+    name: Gingembre mariné
+    aliases:
+      - gari
+    category: Épicerie salée
+  gingembre-moulu:
+    name: Gingembre moulu
+    category: Épicerie salée
+    nutrition:
+      calories: 335
+      protein: 9
+      carbs: 71.6
+      fat: 4.2
+  glace-chocolat:
+    name: Crème glacée au chocolat préparée
+    aliases:
+      - glace au chocolat préparée
+    category: Crèmerie
+  glace-vanille:
+    name: Crème glacée à la vanille préparée
+    aliases:
+      - glace à la vanille préparée
+    category: Crèmerie
+  glacons:
+    name: Glaçons
+    aliases:
+      - glace en cubes
+    category: Boissons
+  gnocchi:
+    name: Gnocchi
+    aliases:
+      - gnocchis
+      - gnocchi frais
+      - gnocchis frais
+    category: Épicerie
+  gochujang:
+    name: Gochujang
+    aliases:
+      - pâte de piment coréenne
+    category: Condiments
+  gorge-de-porc:
+    name: Gorge de porc
+    category: Viandes et poissons
+  gorgonzola:
+    name: Gorgonzola
+    category: Crèmerie
+  gousse-de-vanille:
+    name: Gousse de vanille
+    aliases:
+      - gousses de vanille
+      - vanille
+    category: Condiments
+    nutrition:
+      calories: 288
+      carbs: 12.7
+      fat: 0.1
+      protein: 0.1
+  graine-de-fenouil:
+    name: Graines de fenouil
+    aliases:
+      - graines de fenouil
+    category: Condiments
+    nutrition:
+      calories: 345
+      protein: 15.8
+      carbs: 52
+      fat: 14.9
+  graine-de-moutarde:
+    name: Graines de moutarde
+    aliases:
+      - graines de moutarde
+      - graines de moutarde jaunes
+    category: Condiments
+    nutrition:
+      calories: 508
+      carbs: 28.1
+      fat: 36.2
+      protein: 26.1
+  graine-de-sesame:
+    name: Graines de sésame
+    aliases:
+      - graines de sésame blanc
+      - graines de sésame
+    category: Épicerie
+    nutrition:
+      calories: 573
+      protein: 17.7
+      carbs: 23.4
+      fat: 49.7
+  graines-de-chia:
+    name: Graines de chia
+    aliases:
+      - graine de chia
+      - chia seeds
+      - chia
+    category: Épicerie
+  graines-variees:
+    name: Graines variées
+    category: Épicerie
+  grana-padano:
+    name: Grana Padano
+    category: Crèmerie
   grondin-rouge:
     name: Grondin rouge
     season:
@@ -649,15 +1904,26 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Red gurnard
+  gruyere:
+    name: Gruyère
+    category: Crèmerie
   gruyere-suisse:
     name: Gruyère suisse
     season:
       months:
         - 2
-    category: Cheese
+    category: Crèmerie
+  guanciale:
+    name: Guanciale
+    category: Viandes et poissons
+  halloumi:
+    name: Halloumi
+    aliases:
+      - fromage halloumi
+    category: Crèmerie
   hareng:
     name: Hareng
     season:
@@ -668,18 +1934,109 @@ ingredients:
         - 7
         - 8
         - 9
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Atlantic herring
+  haricot-rouge:
+    name: Haricots rouges
+    aliases:
+      - haricots rouges
+    category: Épicerie
   haricot-vert-fin:
     name: Haricot vert fin
     season:
       months:
         - 7
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Fine green bean
+  haricots-blancs:
+    name: Haricots blancs
+    category: Fruits et légumes
+  haricots-verts:
+    name: Haricots verts
+    aliases:
+      - haricot vert
+    category: Fruits et légumes
+  harissa:
+    name: Harissa
+    aliases:
+      - pâte de harissa
+    category: Condiments
+    nutrition:
+      calories: 85
+      protein: 3
+      carbs: 6
+      fat: 5
+  herbes-de-provence:
+    name: Herbes de Provence
+    category: Condiments
+    nutrition:
+      calories: 275
+      protein: 9
+      carbs: 45
+      fat: 7
+  herbes-italiennes:
+    name: Herbes italiennes
+    aliases:
+      - assaisonnement italien
+    category: Condiments
+  huile-d-arachide:
+    name: Huile d'arachide
+    aliases:
+      - huile de cacahuète
+    category: Épicerie salée
+  huile-de-coco:
+    name: Huile de coco
+    category: Épicerie salée
+    nutrition:
+      calories: 892
+      protein: 0
+      carbs: 0
+      fat: 99.1
+  huile-de-friture:
+    name: Huile de friture
+    category: Épicerie salée
+  huile-de-pepins-de-raisin:
+    name: Huile de pépins de raisin
+    aliases:
+      - huile de pépin de raisin
+    category: Épicerie salée
+    nutrition:
+      calories: 900
+      protein: 0
+      carbs: 0
+      fat: 100
+  huile-de-sesame:
+    name: Huile de sésame
+    category: Épicerie salée
+    nutrition:
+      calories: 900
+      protein: 0
+      carbs: 0
+      fat: 100
+  huile-olive:
+    name: Huile d'olive
+    aliases:
+      - huile d'olive
+      - huile d’olive
+    category: Épicerie salée
+    nutrition:
+      calories: 900
+      carbs: 0
+      fat: 100
+      protein: 0
+  huile-vegetale:
+    name: Huile végétale
+    aliases:
+      - huile de tournesol
+    category: Épicerie salée
+    nutrition:
+      calories: 900
+      carbs: 0
+      fat: 100
+      protein: 0
   huile_olive:
     name: Huile d'olive
     category: Épicerie
@@ -691,18 +2048,134 @@ ingredients:
       protein: 0
       carbs: 0
       fat: 100
+  ikura:
+    name: Ikura
+    aliases:
+      - œufs de saumon
+      - oeufs de saumon
+    category: Viandes et poissons
+  jambon:
+    name: Jambon
+    category: Viandes et poissons
+  jambon-cru:
+    name: Jambon cru
+    aliases:
+      - prosciutto
+      - jambon de Parme
+    category: Viandes et poissons
+  jarret-de-veau:
+    name: Jarret de veau
+    aliases:
+      - rouelles de jarret de veau
+      - jarret de veau avec os
+      - osso buco
+    category: Viandes et poissons
+    nutrition:
+      calories: 165
+      protein: 26
+      carbs: 0
+      fat: 6.8
+  jaune-d-oeuf:
+    name: Jaunes d'œufs
+    aliases:
+      - jaune d'œuf
+      - jaune d’œuf
+      - jaunes d'œufs
+      - jaunes d'oeufs
+    category: Crèmerie
+    nutrition:
+      calories: 322
+      protein: 16
+      carbs: 0.6
+      fat: 27
+  joue-de-porc:
+    name: Joue de porc
+    aliases:
+      - joues de porc
+    category: Viandes et poissons
+  jus-d-orange:
+    name: Jus d'orange
+    category: Boissons
+  jus-de-canneberge:
+    name: Jus de canneberge
+    aliases:
+      - jus de cranberry
+    category: Boissons
+    nutrition:
+      calories: 46
+      protein: 0.1
+      carbs: 12
+      fat: 0.1
+  jus-de-citron-vert:
+    name: Jus de citron vert
+    aliases:
+      - citron vert
+    category: Fruits et légumes
+    nutrition:
+      calories: 25
+      carbs: 2.8
+      fat: 0.1
+      protein: 0.4
+  jus-de-cuisson-sous-vide:
+    name: Jus de cuisson sous vide
+    aliases:
+      - jus de cuisson
+    category: Viandes et poissons
+    nutrition:
+      calories: 25
+      protein: 3
+      carbs: 0.5
+      fat: 1
+  jus-de-raisin:
+    name: Jus de raisin
+    category: Boissons
+  ketchup:
+    name: Ketchup
+    category: Condiments
+  kimchi:
+    name: Kimchi
+    category: Condiments
+  kinshi-tamago:
+    name: Kinshi tamago
+    aliases:
+      - omelette fine japonaise
+    category: Crèmerie
+  kirsch:
+    name: Kirsch
+    category: Boissons
+    nutrition:
+      calories: 240
+      carbs: 0
+      fat: 0
+      protein: 0
   kiwi:
     name: Kiwi
     season:
       months:
         - 3
-    category: Fruits & vegetables
+    category: Fruits et légumes
+  kombu-seche:
+    name: Kombu séché
+    aliases:
+      - kombu
+      - algue kombu
+    category: Viandes et poissons
   kumquat:
     name: Kumquat
     season:
       months:
         - 1
-    category: Fruits & vegetables
+    category: Fruits et légumes
+  la-vache-qui-rit:
+    name: La Vache qui rit
+    aliases:
+      - vache qui rit
+    category: Crèmerie
+    nutrition:
+      calories: 240
+      carbs: 6.5
+      fat: 19.5
+      protein: 10.5
   laguiole:
     name: Laguiole
     season:
@@ -717,10 +2190,10 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Cheese
+    category: Crèmerie
   lait:
     name: Lait
-    category: Protéines
+    category: Crèmerie
     physical:
       density: 1.03
     nutrition:
@@ -728,6 +2201,38 @@ ingredients:
       protein: 3.2
       carbs: 4.8
       fat: 1.6
+  lait-concentre-sucre:
+    name: Lait concentré sucré
+    category: Crèmerie
+  lait-de-coco:
+    name: Lait de coco
+    category: Boissons
+    nutrition:
+      calories: 181
+      carbs: 2.8
+      fat: 18
+      protein: 1.6
+  lait-de-soja:
+    name: Lait de soja
+    aliases:
+      - boisson au soja
+    category: Crèmerie
+    nutrition:
+      calories: 45
+      protein: 3.3
+      carbs: 2.2
+      fat: 1.8
+  lait-demi-ecreme:
+    name: Lait demi-écrémé
+    category: Crèmerie
+    nutrition:
+      calories: 46
+      carbs: 4.8
+      fat: 1.6
+      protein: 3.3
+  lait-entier:
+    name: Lait entier
+    category: Crèmerie
   langoustine:
     name: Langoustine
     season:
@@ -738,9 +2243,90 @@ ingredients:
         - 6
         - 7
         - 8
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Langoustine (Norway lobster)
+  langoustines:
+    name: Langoustines
+    aliases:
+      - langoustines crues
+    category: Viandes et poissons
+    nutrition:
+      calories: 90
+      protein: 19
+      carbs: 0
+      fat: 1.2
+  lard:
+    name: Lard
+    aliases:
+      - tranches fines de lard
+      - poitrine fumée
+    category: Viandes et poissons
+    nutrition:
+      calories: 330
+      protein: 16
+      carbs: 0
+      fat: 30
+  lardons:
+    name: Lardons
+    aliases:
+      - lardons fumés
+      - lardon
+    category: Viandes et poissons
+    nutrition:
+      calories: 280
+      carbs: 0.5
+      fat: 24
+      protein: 16
+  laurier:
+    name: Laurier
+    aliases:
+      - feuilles de laurier
+      - feuille de laurier
+    category: Fruits et légumes
+    nutrition:
+      calories: 313
+      carbs: 48.7
+      fat: 8.4
+      protein: 7.6
+  legumes-surgeles:
+    name: Légumes surgelés
+    category: Fruits et légumes
+  lentilles-corail:
+    name: Lentilles corail
+    category: Épicerie
+    nutrition:
+      calories: 338
+      carbs: 52
+      fat: 1.5
+      protein: 24
+  lentilles-vertes:
+    name: Lentilles vertes
+    aliases:
+      - lentilles vertes du Puy
+      - lentilles
+    category: Fruits et légumes
+  levain-de-ble:
+    name: Levain de blé
+    aliases:
+      - levain
+    category: Boulangerie
+  levure-boulangere:
+    name: Levure boulangère
+    aliases:
+      - levure fraîche
+      - levure boulangère fraîche
+      - levure seche instantanee
+      - levure sèche instantanée
+    category: Épicerie salée
+    nutrition:
+      calories: 105
+      carbs: 18
+      fat: 1.5
+      protein: 8.4
+  levure-chimique:
+    name: Levure chimique
+    category: Épicerie sucrée
   lieu-noir:
     name: Lieu noir
     season:
@@ -757,7 +2343,7 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Saithe (coley)
   limande-sole:
@@ -766,7 +2352,7 @@ ingredients:
       months:
         - 9
         - 10
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Lemon sole
   livarot:
@@ -774,31 +2360,96 @@ ingredients:
     season:
       months:
         - 11
-    category: Cheese
+    category: Crèmerie
+  mache:
+    name: Mâche
+    aliases:
+      - salade de mâche
+    category: Fruits et légumes
+  magret-de-canard:
+    name: Magret de canard
+    aliases:
+      - magrets de canard
+    category: Viandes et poissons
+    nutrition:
+      calories: 230
+      carbs: 0
+      fat: 14
+      protein: 25
+  mais:
+    name: Maïs en boîte
+    aliases:
+      - maïs en boîte
+      - maïs doux
+      - épis de maïs
+    category: Épicerie
+    nutrition:
+      calories: 96
+      protein: 3.2
+      carbs: 18.7
+      fat: 1.2
+  maizena:
+    name: Maïzena
+    aliases:
+      - fécule de maïs
+    category: Épicerie salée
+    nutrition:
+      calories: 355
+      protein: 0.3
+      carbs: 87
+      fat: 0.1
   mandarine:
     name: Mandarine
     season:
       months:
         - 3
         - 12
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Mandarin
+  mangue:
+    name: Mangue
+    category: Fruits et légumes
   maroilles:
     name: Maroilles
     season:
       months:
         - 6
-    category: Cheese
+    category: Crèmerie
+  mascarpone:
+    name: Mascarpone
+    category: Crèmerie
+    nutrition:
+      calories: 412
+      carbs: 3.5
+      fat: 42
+      protein: 4.5
+  mayonnaise:
+    name: Mayonnaise
+    category: Condiments
+  mayonnaise-japonaise:
+    name: Mayonnaise japonaise
+    category: Épicerie salée
+  melange-epices-kofta:
+    name: Mélange d'épices pour kofta
+    aliases:
+      - mélange d'épices pour kofta
+      - épices pour kofta
+    category: Herbes et épices
   melon-charentais:
     name: Melon charentais
     season:
       months:
         - 7
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Charentais melon
+  menthe-fraiche:
+    name: Menthe fraîche
+    aliases:
+      - feuilles de menthe fraîche
+    category: Herbes et épices
   merlan:
     name: Merlan
     season:
@@ -815,7 +2466,7 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Whiting
   merlu:
@@ -827,17 +2478,28 @@ ingredients:
         - 5
         - 6
         - 7
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - European hake
+  miel:
+    name: Miel
+    category: Épicerie sucrée
+    nutrition:
+      calories: 327
+      carbs: 81.1
+      fat: 0
+      protein: 0.4
   mirabelle:
     name: Mirabelle
     season:
       months:
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Mirabelle plum
+  mirin:
+    name: Mirin
+    category: Épicerie salée
   mont-d-or:
     name: Mont d'Or
     season:
@@ -845,34 +2507,78 @@ ingredients:
         - 1
         - 11
         - 12
-    category: Cheese
+    category: Crèmerie
   morbier:
     name: Morbier
     season:
       months:
         - 1
-    category: Cheese
+    category: Crèmerie
+  morue-salee:
+    name: Morue salée
+    aliases:
+      - morue dessalée
+    category: Viandes et poissons
+  moutarde-a-l-ancienne:
+    name: Moutarde à l'ancienne
+    category: Condiments
+  moutarde-de-dijon:
+    name: Moutarde de Dijon
+    aliases:
+      - moutarde
+      - moutarde douce
+    category: Condiments
+    nutrition:
+      calories: 150
+      carbs: 5
+      fat: 11
+      protein: 7
+  moutarde-noire:
+    name: Moutarde noire
+    aliases:
+      - graines de moutarde noire
+    category: Condiments
+  mozzarella:
+    name: Mozzarella
+    aliases:
+      - billes de mozzarella
+      - mozzarella di bufala
+    category: Crèmerie
   munster:
     name: Munster
     season:
       months:
         - 12
-    category: Cheese
+    category: Crèmerie
+  myrtilles:
+    name: Myrtilles
+    aliases:
+      - myrtilles fraîches
+      - myrtilles surgelées
+    category: Fruits et légumes
+  navet:
+    name: Navet
+    aliases:
+      - navets
+    category: Fruits et légumes
   navet-nouveau:
     name: Navet nouveau
     season:
       months:
         - 4
         - 5
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - New turnip
+  nduja:
+    name: Nduja
+    category: Viandes et poissons
   nectarine-blanche:
     name: Nectarine blanche
     season:
       months:
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - White nectarine
   nectarine-jaune:
@@ -880,20 +2586,65 @@ ingredients:
     season:
       months:
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Yellow nectarine
+  noisette:
+    name: Noisettes
+    aliases:
+      - noisettes
+    category: Épicerie
   noix:
     name: Noix
     season:
       months:
         - 10
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Walnut
+  noix-de-coco:
+    name: Noix de coco
+    aliases:
+      - coco
+      - chair de noix de coco fraîche
+    category: Épicerie
+  noix-de-muscade:
+    name: Noix de muscade
+    aliases:
+      - noix de muscade moulue
+    category: Condiments
+    nutrition:
+      calories: 525
+      carbs: 49.3
+      fat: 36.3
+      protein: 5.8
+  noix-de-pecan:
+    name: Noix de pécan
+    category: Épicerie
+  nori:
+    name: Nori
+    aliases:
+      - feuille de nori
+    category: Condiments
+  nouilles-chinoises:
+    name: Nouilles chinoises
+    aliases:
+      - nouilles asiatiques
+      - ramen
+    category: Épicerie salée
+    nutrition:
+      calories: 350
+      protein: 10
+      carbs: 70
+      fat: 2.5
+  nouilles-de-riz:
+    name: Nouilles de riz
+    aliases:
+      - rice noodles
+    category: Épicerie
   oeuf:
     name: Œuf
-    category: Protéines
+    category: Crèmerie
     role: main
     physical:
       unit_weight: 60
@@ -902,6 +2653,127 @@ ingredients:
       protein: 12.6
       carbs: 0.7
       fat: 9.5
+    aliases:
+      - oeufs
+      - œuf
+      - œufs
+  oeufs-de-caille:
+    name: Œufs de caille
+    aliases:
+      - œufs de caille
+      - quail eggs
+    category: Crèmerie
+  oeufs-de-poisson:
+    name: Œufs de poisson
+    aliases:
+      - œufs de poisson
+    category: Viandes et poissons
+  oeufs-de-truite:
+    name: Œufs de truite
+    aliases:
+      - œufs de truite
+    category: Viandes et poissons
+  oignon:
+    name: Oignon
+    aliases:
+      - oignon jaune
+      - oignons
+      - oignons rouges
+      - oignon rouge
+    category: Fruits et légumes
+    nutrition:
+      calories: 39
+      carbs: 7.1
+      fat: 0.2
+      protein: 1.3
+  oignon-en-poudre:
+    name: Oignon en poudre
+    category: Condiments
+  oignon-grelot:
+    name: Oignons grelot
+    aliases:
+      - oignons grelot
+    category: Fruits et légumes
+  oignon-nouveau:
+    name: Oignon nouveau
+    aliases:
+      - cébette
+      - oignons nouveaux
+    category: Fruits et légumes
+    nutrition:
+      calories: 32
+      protein: 1.8
+      carbs: 7.3
+      fat: 0.2
+  olives-noires:
+    name: Olives noires
+    aliases:
+      - olives noires à la grecque
+      - olives kalamata
+      - olives de Kalamata
+    category: Condiments
+    nutrition:
+      calories: 130
+      carbs: 3
+      fat: 13
+      protein: 1
+  olives-vertes:
+    name: Olives vertes
+    aliases:
+      - olives vertes dénoyautées
+    category: Épicerie
+    nutrition:
+      calories: 145
+      protein: 1
+      carbs: 3.8
+      fat: 15.3
+  omelette-tamagoyaki:
+    name: Omelette tamagoyaki
+    aliases:
+      - tamagoyaki
+    category: Crèmerie
+  onglet-de-boeuf:
+    name: Onglet de bœuf
+    aliases:
+      - onglet de bœuf
+    category: Viandes et poissons
+  orange:
+    name: Orange
+    aliases:
+      - zeste d'orange
+    category: Fruits et légumes
+    nutrition:
+      calories: 47
+      protein: 0.9
+      carbs: 11.8
+      fat: 0.1
+  orge-perle:
+    name: Orge perlé
+    aliases:
+      - orge perlée
+    category: Épicerie
+  origan:
+    name: Origan
+    aliases:
+      - origan séché
+    category: Condiments
+    nutrition:
+      calories: 265
+      protein: 9
+      carbs: 68.9
+      fat: 4.3
+  orzo:
+    name: Orzo
+    aliases:
+      - pâtes orzo
+    category: Épicerie
+  os:
+    name: Os à fond
+    aliases:
+      - os d'agneau
+      - os de poulet
+      - os de veau
+    category: Viandes et poissons
   ossau-iraty:
     name: Ossau-Iraty
     season:
@@ -912,19 +2784,57 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Cheese
+    category: Crèmerie
   ossau-iraty-jeune:
     name: Ossau-Iraty jeune
     season:
       months:
         - 7
-    category: Cheese
+    category: Crèmerie
+  pain-d-epices:
+    name: Pain d'épices
+    aliases:
+      - pain d'épice
+      - tranches de pain d'épices
+    category: Épicerie
+    nutrition:
+      calories: 330
+      protein: 4.5
+      carbs: 72
+      fat: 2.5
+  pain-de-mie:
+    name: Pain de mie
+    category: Boulangerie
+    nutrition:
+      calories: 265
+      protein: 8.5
+      carbs: 49
+      fat: 3.5
+  pain-hamburger:
+    name: Pain à hamburger
+    aliases:
+      - pain à hamburger
+      - pain burger
+      - hamburger bun
+    category: Boulangerie
+  paleron-de-boeuf:
+    name: Paleron de boeuf
+    aliases:
+      - paleron de bœuf
+      - boeuf
+      - bœuf
+    category: Viandes et poissons
+    nutrition:
+      calories: 155
+      carbs: 0
+      fat: 8
+      protein: 21
   pamplemousse:
     name: Pamplemousse
     season:
       months:
         - 1
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Grapefruit
   panais:
@@ -932,23 +2842,117 @@ ingredients:
     season:
       months:
         - 1
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Parsnip
+    nutrition:
+      calories: 75
+      protein: 1.2
+      carbs: 18
+      fat: 0.3
+  papier-aluminium:
+    name: Papier aluminium
+    category: Épicerie
+  papier-sulfurise:
+    name: Papier sulfurisé
+    aliases:
+      - papier cuisson
+    category: Épicerie
+  paprika:
+    name: Paprika
+    aliases:
+      - paprika doux
+    category: Condiments
+    nutrition:
+      calories: 282
+      carbs: 34
+      fat: 12.9
+      protein: 14.1
+  paprika-fort:
+    name: Paprika fort
+    aliases:
+      - paprika piquant
+    category: Herbes et épices
+  paprika-fume:
+    name: Paprika fumé
+    category: Herbes et épices
+  parmesan:
+    name: Parmesan
+    aliases:
+      - parmesan râpé
+    category: Crèmerie
+    nutrition:
+      calories: 431
+      carbs: 0
+      fat: 32.7
+      protein: 35.8
   pasteque:
     name: Pastèque
     season:
       months:
         - 7
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Watermelon
+  patate-douce:
+    name: Patate douce
+    aliases:
+      - patates douces
+    category: Fruits et légumes
+  pate-a-pizza:
+    name: Pâte à pizza
+    aliases:
+      - pâtons de pizza
+    category: Épicerie
+  pate-brisee:
+    name: Pâte brisée
+    category: Épicerie
+  pate-d-ail:
+    name: Pâte d'ail
+    category: Condiments
+  pate-de-crevettes:
+    name: Pâte de crevettes
+    aliases:
+      - shrimp paste
+    category: Condiments
+  pate-de-curry-vert:
+    name: Pâte de curry vert
+    category: Condiments
+  pate-de-tamarin:
+    name: Pâte de tamarin
+    aliases:
+      - tamarind paste
+    category: Condiments
+  pate-feuilletee:
+    name: Pâte feuilletée
+    category: Épicerie
+  pate-miso:
+    name: Pâte miso
+    aliases:
+      - miso
+    category: Épicerie salée
+    nutrition:
+      calories: 198
+      protein: 11.7
+      carbs: 26.5
+      fat: 6
+  pate-tikka:
+    name: Pâte tikka
+    aliases:
+      - tikka paste
+      - pâte de curry tikka
+    category: Condiments
+    nutrition:
+      calories: 210
+      protein: 3.5
+      carbs: 15
+      fat: 15
   peche-blanche:
     name: Pêche blanche
     season:
       months:
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - White peach
   peche-jaune:
@@ -956,7 +2960,7 @@ ingredients:
     season:
       months:
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Yellow peach
   peche-sanguine:
@@ -964,9 +2968,40 @@ ingredients:
     season:
       months:
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Blood peach
+  pecorino-romano:
+    name: Pecorino Romano
+    category: Crèmerie
+  penne:
+    name: Pennes
+    aliases:
+      - pennes
+    category: Épicerie
+    nutrition:
+      calories: 355
+      carbs: 72
+      fat: 1.5
+      protein: 12.5
+  persil-frais:
+    name: Persil frais
+    aliases:
+      - persil
+      - feuilles de persil
+      - persil plat frais
+      - persil plat
+    category: Fruits et légumes
+    nutrition:
+      calories: 36
+      carbs: 3.5
+      fat: 0.8
+      protein: 3
+  pesto:
+    name: Pesto au basilic
+    aliases:
+      - pesto de basilic
+    category: Condiments
   petit-pois:
     name: Petit pois
     season:
@@ -974,9 +3009,124 @@ ingredients:
         - 4
         - 5
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Garden pea
+  petits-pois:
+    name: Petits pois
+    aliases:
+      - petits pois vert surgelés
+      - petits pois surgelés
+    category: Fruits et légumes
+    nutrition:
+      calories: 70
+      carbs: 9.5
+      fat: 0.5
+      protein: 5.5
+  pignons-de-pin:
+    name: Pignons de pin
+    aliases:
+      - pignons
+    category: Fruits et légumes
+  piment-antillais:
+    name: Piment antillais
+    aliases:
+      - piment rouge antillais
+    category: Fruits et légumes
+  piment-cachemire:
+    name: Piment du Cachemire
+    aliases:
+      - piment du Cachemire
+      - piment du Cachemire en poudre
+    category: Herbes et épices
+  piment-chipotle:
+    name: Piment chipotle
+    aliases:
+      - chipotle en sauce adobo
+      - piments chipotle
+      - chipotle
+    category: Condiments
+    nutrition:
+      calories: 70
+      protein: 2.5
+      carbs: 12
+      fat: 1
+  piment-de-cayenne:
+    name: Piment de Cayenne
+    aliases:
+      - piment d'Espelette
+      - piment d'espelette
+      - piment doux
+      - purée de piment
+      - piment en poudre
+    category: Condiments
+    nutrition:
+      calories: 318
+      protein: 12
+      carbs: 56.6
+      fat: 17.3
+  piment-doux-marine:
+    name: Piment doux mariné
+    category: Condiments
+  piment-frais:
+    name: Piment frais
+    category: Fruits et légumes
+  piment-rouge:
+    name: Piment rouge
+    aliases:
+      - piment
+    category: Fruits et légumes
+    nutrition:
+      calories: 40
+      carbs: 7
+      fat: 0.4
+      protein: 1.9
+  piment-rouge-seche:
+    name: Piment rouge séché
+    aliases:
+      - piment rouge sec
+    category: Herbes et épices
+  piment-vert:
+    name: Piment vert
+    aliases:
+      - piments verts
+    category: Fruits et légumes
+    nutrition:
+      calories: 40
+      protein: 1.9
+      carbs: 8.8
+      fat: 0.4
+  pistaches:
+    name: Pistaches
+    aliases:
+      - pistache
+      - pistaches décortiquées
+      - pistaches non salées
+    category: Épicerie
+    nutrition:
+      calories: 600
+      carbs: 12
+      fat: 53
+      protein: 18
+  pitaya-rouge:
+    name: Pitaya rouge
+    aliases:
+      - fruit du dragon rouge
+    category: Fruits et légumes
+  plat-de-cote-de-boeuf:
+    name: Plat de côte de bœuf
+    aliases:
+      - plat de côte de bœuf
+      - plat de côte
+      - plat de cote
+      - short ribs
+      - short ribs de bœuf
+    category: Viandes et poissons
+    nutrition:
+      calories: 250
+      carbs: 0
+      fat: 19
+      protein: 20
   plie-carrelet:
     name: Plie/Carrelet
     season:
@@ -993,16 +3143,21 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - European plaice
+  poire:
+    name: Poire
+    aliases:
+      - poires
+    category: Fruits et légumes
   poire-conference:
     name: Poire conférence
     season:
       months:
         - 11
         - 12
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Conference pear
   poire-guyot:
@@ -1010,7 +3165,7 @@ ingredients:
     season:
       months:
         - 9
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Guyot pear
   poire-rubisgold:
@@ -1018,29 +3173,138 @@ ingredients:
     season:
       months:
         - 10
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Rubisgold pear
+  poireau:
+    name: Poireaux
+    aliases:
+      - poireaux
+    category: Fruits et légumes
+    nutrition:
+      calories: 31
+      carbs: 4
+      fat: 0.3
+      protein: 1.5
+  pois-chiches:
+    name: Pois chiches
+    category: Fruits et légumes
+  pois-gourmands:
+    name: Pois gourmands
+    aliases:
+      - pois mange-tout
+    category: Fruits et légumes
+    nutrition:
+      calories: 42
+      protein: 2.8
+      carbs: 7.5
+      fat: 0.2
+  poisson-blanc:
+    name: Filets de poisson blanc
+    aliases:
+      - filets de poisson blanc
+    category: Viandes et poissons
+  poitrine-de-porc:
+    name: Poitrine de porc
+    aliases:
+      - lard frais
+      - poitrine fraîche
+    category: Viandes et poissons
+    nutrition:
+      calories: 310
+      protein: 17
+      carbs: 0
+      fat: 27
+  poivre-moulu:
+    name: Poivre moulu
+    aliases:
+      - poivre
+      - poivre blanc
+      - poivre blanc moulu
+      - poivre noir
+      - poivre noir moulu
+    category: Herbes et épices
+    nutrition:
+      calories: 283
+      carbs: 38.3
+      fat: 3.3
+      protein: 10.4
+  poivre-vert:
+    name: Poivre vert
+    aliases:
+      - poivre vert en saumure
+      - poivre vert en grains
+    category: Condiments
+    nutrition:
+      calories: 38
+      protein: 1.5
+      carbs: 6.4
+      fat: 0.7
+  poivron:
+    name: Poivron
+    aliases:
+      - poivrons
+      - poivron vert
+      - poivrons verts
+      - poivron rouge
+      - poivrons rouges
+      - poivron jaune
+      - poivrons jaunes
+      - poivron orange
+      - poivrons oranges
+    category: Fruits et légumes
+    nutrition:
+      calories: 28
+      carbs: 4.9
+      fat: 0.3
+      protein: 1.1
   poivron-sweet-palermo:
     name: Poivron sweet palermo
     season:
       months:
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Sweet Palermo pepper
+  polenta:
+    name: Polenta
+    aliases:
+      - semoule de maïs
+    category: Épicerie
   pomelo:
     name: Pomelo
     season:
       months:
         - 3
-    category: Fruits & vegetables
+    category: Fruits et légumes
+  pomme:
+    name: Pomme
+    aliases:
+      - pommes
+      - pomme granny-smith
+    category: Fruits et légumes
+    nutrition:
+      calories: 52
+      protein: 0.3
+      carbs: 13.8
+      fat: 0.2
+  pomme-de-terre:
+    name: Pommes de terre
+    aliases:
+      - pommes de terre
+      - pommes de terre grenailles
+    category: Épicerie
+    nutrition:
+      calories: 80
+      carbs: 17
+      fat: 0.1
+      protein: 2
   pomme-gala:
     name: Pomme gala
     season:
       months:
         - 9
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Gala apple
   pomme-pink-lady:
@@ -1048,7 +3312,7 @@ ingredients:
     season:
       months:
         - 2
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Pink Lady® apple
   pomme-reinette:
@@ -1056,16 +3320,26 @@ ingredients:
     season:
       months:
         - 10
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Reinette apple
+  porc-hache:
+    name: Haché de porc
+    aliases:
+      - haché de porc
+    category: Viandes et poissons
+    nutrition:
+      calories: 263
+      protein: 17
+      carbs: 0
+      fat: 21.5
   potimarron:
     name: Potimarron
     season:
       months:
         - 9
         - 10
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Red kuri squash
   potiron:
@@ -1073,36 +3347,93 @@ ingredients:
     season:
       months:
         - 11
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Pumpkin
+      - chair de potiron
+    nutrition:
+      calories: 26
+      protein: 1
+      carbs: 6.5
+      fat: 0.1
+  poulet:
+    name: Poulet
+    category: Viandes et poissons
+    nutrition:
+      calories: 121
+      protein: 21
+      carbs: 0
+      fat: 3.8
   pouligny-saint-pierre:
     name: Pouligny-Saint-Pierre
     season:
       months:
         - 8
-    category: Cheese
+    category: Crèmerie
+  pousses-de-soja:
+    name: Pousses de soja
+    aliases:
+      - pousses de haricot mungo
+      - bean sprouts
+    category: Fruits et légumes
+  pulpe-fruit-de-la-passion:
+    name: Pulpe de fruit de la passion
+    aliases:
+      - pulpe de fruit de la passion
+    category: Fruits et légumes
+  puree-de-noisette:
+    name: Purée de noisette
+    category: Épicerie
+  puree-de-pistache:
+    name: Purée de pistache
+    category: Épicerie
+  puree-de-pomme-nature:
+    name: Purée de pomme nature
+    category: Fruits et légumes
+  quatre-epices:
+    name: Quatre-épices
+    aliases:
+      - 4 épices
+      - mélange quatre-épices
+    category: Herbes et épices
+    nutrition:
+      calories: 260
+      carbs: 45
+      fat: 5
+      protein: 6
   raclette:
     name: Raclette
     season:
       months:
         - 12
-    category: Cheese
+    category: Crèmerie
   radis:
     name: Radis
     season:
       months:
         - 3
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Radish
+      - radis roses
+      - fanes de radis
+    nutrition:
+      calories: 16
+      protein: 0.7
+      carbs: 3.4
+      fat: 0.1
+  radis-blanc:
+    name: Radis blanc
+    aliases:
+      - daikon
+    category: Fruits et légumes
   radis-noir:
     name: Radis noir
     season:
       months:
         - 2
         - 3
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Black radish
   radis-rose-botte:
@@ -1110,7 +3441,7 @@ ingredients:
     season:
       months:
         - 4
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Bunched pink radish
   raie:
@@ -1129,7 +3460,7 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Skate / ray
   raisin-muscat:
@@ -1137,7 +3468,7 @@ ingredients:
     season:
       months:
         - 9
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Muscat grape
   reblochon:
@@ -1146,23 +3477,76 @@ ingredients:
       months:
         - 1
         - 2
-    category: Cheese
+    category: Crèmerie
   rhubarbe:
     name: Rhubarbe
     season:
       months:
         - 5
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Rhubarb
+  ricotta:
+    name: Ricotta
+    aliases:
+      - fromage ricotta
+    category: Crèmerie
   riz:
     name: Riz
-    category: Céréales
+    category: Épicerie
     nutrition:
       calories: 344
       protein: 7.5
       carbs: 77
       fat: 0.9
+  riz-a-risotto:
+    name: Riz à risotto
+    aliases:
+      - riz spécial risotto
+      - riz arborio
+    category: Épicerie
+    nutrition:
+      calories: 355
+      carbs: 78
+      fat: 0.8
+      protein: 7.5
+  riz-basmati:
+    name: Riz basmati
+    category: Épicerie
+    nutrition:
+      calories: 355
+      carbs: 77
+      fat: 0.9
+      protein: 8.5
+  riz-brun:
+    name: Riz brun
+    category: Épicerie
+  riz-long-blanc:
+    name: Riz long blanc
+    aliases:
+      - riz thaï
+      - riz jasmin
+      - riz long
+    category: Épicerie
+    nutrition:
+      calories: 355
+      protein: 7
+      carbs: 79
+      fat: 0.6
+  riz-rond:
+    name: Riz rond
+    aliases:
+      - riz à grain rond
+    category: Épicerie
+  riz-sauvage:
+    name: Riz sauvage
+    category: Épicerie
+  riz-sushi:
+    name: Riz à sushi
+    aliases:
+      - riz à sushi
+      - riz japonais à grain court
+    category: Épicerie
   rocamadour:
     name: Rocamadour
     season:
@@ -1171,13 +3555,35 @@ ingredients:
         - 8
         - 9
         - 10
-    category: Cheese
+    category: Crèmerie
+  romarin:
+    name: Romarin frais
+    aliases:
+      - romarin frais
+      - romarin séché
+    category: Herbes et épices
+    nutrition:
+      calories: 131
+      carbs: 20.7
+      fat: 5.9
+      protein: 3.3
   roquefort:
     name: Roquefort
     season:
       months:
         - 3
-    category: Cheese
+    category: Crèmerie
+  roquette:
+    name: Roquette
+    category: Fruits et légumes
+  roti-de-porc:
+    name: Rôti de porc
+    category: Viandes et poissons
+    nutrition:
+      calories: 180
+      protein: 24
+      carbs: 0
+      fat: 9
   rouget-barbet:
     name: Rouget-barbet
     season:
@@ -1186,7 +3592,7 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Red mullet
   roussette:
@@ -1205,7 +3611,7 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Small-spotted catshark (dogfish)
   rutabaga:
@@ -1215,15 +3621,19 @@ ingredients:
         - 2
         - 11
         - 12
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Swede (rutabaga)
+      - rutabagas
+  safran:
+    name: Safran
+    category: Herbes et épices
   saint-felicien:
     name: Saint-Félicien
     season:
       months:
         - 7
-    category: Cheese
+    category: Crèmerie
   saint-marcellin:
     name: Saint-Marcellin
     season:
@@ -1235,19 +3645,19 @@ ingredients:
         - 8
         - 9
         - 11
-    category: Cheese
+    category: Crèmerie
   saint-nectaire-fermier:
     name: Saint-Nectaire fermier
     season:
       months:
         - 12
-    category: Cheese
+    category: Crèmerie
   saint-nectaire-laitier:
     name: Saint-Nectaire laitier
     season:
       months:
         - 4
-    category: Cheese
+    category: Crèmerie
   saint-pierre:
     name: Saint-Pierre
     season:
@@ -1256,7 +3666,7 @@ ingredients:
         - 5
         - 6
         - 7
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - John Dory
   sainte-maure-de-touraine:
@@ -1267,13 +3677,19 @@ ingredients:
         - 5
         - 6
         - 9
-    category: Cheese
+    category: Crèmerie
+  sake:
+    name: Saké
+    category: Boissons
+  sakura-denbu:
+    name: Sakura denbu
+    category: Viandes et poissons
   salade-jeunes-pousses-d-epinard:
     name: Salade jeunes pousses d'épinard
     season:
       months:
         - 3
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Baby spinach leaves
   salade-jeunes-pousses-de-roquette:
@@ -1281,7 +3697,7 @@ ingredients:
     season:
       months:
         - 4
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Baby rocket leaves
   salade-jeunes-pousses-exquis:
@@ -1289,7 +3705,7 @@ ingredients:
     season:
       months:
         - 7
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Exquis baby leaf salad
   salade-melange-de-jeunes-pousses:
@@ -1297,7 +3713,7 @@ ingredients:
     season:
       months:
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Baby leaf salad mix
   salade-melange-multifeuilles:
@@ -1305,9 +3721,17 @@ ingredients:
     season:
       months:
         - 5
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Mixed leaf salad
+  salade-romaine:
+    name: Salade romaine
+    aliases:
+      - laitue romaine
+      - cœurs de romaine
+      - cœur de romaine
+      - laitue
+    category: Fruits et légumes
   salers:
     name: Salers
     season:
@@ -1318,15 +3742,18 @@ ingredients:
         - 8
         - 10
         - 11
-    category: Cheese
+    category: Crèmerie
   salsifis:
     name: Salsifis
     season:
       months:
         - 2
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Salsify
+  sambal-oelek:
+    name: Sambal oelek
+    category: Condiments
   sardine:
     name: Sardine
     season:
@@ -1337,19 +3764,186 @@ ingredients:
         - 8
         - 9
         - 10
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - European pilchard (sardine)
+  sauce-burger:
+    name: Sauce burger du commerce
+    category: Condiments
+  sauce-huitre:
+    name: Sauce huître
+    aliases:
+      - sauce aux huîtres
+      - oyster sauce
+    category: Condiments
+  sauce-nuoc-mam:
+    name: Sauce nuoc-mâm
+    aliases:
+      - nuoc-mâm
+      - sauce poisson
+      - sauce de poisson
+    category: Condiments
+    nutrition:
+      calories: 52
+      protein: 10
+      carbs: 3
+      fat: 0
+  sauce-ponzu:
+    name: Sauce ponzu
+    category: Condiments
+  sauce-soja:
+    name: Sauce soja
+    aliases:
+      - sauce soja salée
+      - sauce soja claire
+    category: Condiments
+    nutrition:
+      calories: 53
+      protein: 8.1
+      carbs: 4.9
+      fat: 0.1
+  sauce-soja-foncee:
+    name: Sauce soja foncée
+    aliases:
+      - dark soy sauce
+      - sauce de soja foncée
+    category: Condiments
+    nutrition:
+      calories: 65
+      protein: 9
+      carbs: 7
+      fat: 0.1
+  sauce-soja-sucree:
+    name: Sauce soja sucrée
+    aliases:
+      - kecap manis
+    category: Condiments
+    nutrition:
+      calories: 245
+      protein: 3.4
+      carbs: 57
+      fat: 0.5
+  sauce-teriyaki:
+    name: Sauce teriyaki
+    category: Épicerie salée
+  sauce-tomate:
+    name: Sauce tomate
+    category: Condiments
+    nutrition:
+      calories: 50
+      carbs: 7
+      fat: 1.5
+      protein: 1.5
+  sauce-worcestershire:
+    name: Sauce Worcestershire
+    category: Condiments
+  saucisse-chinoise:
+    name: Saucisse chinoise
+    aliases:
+      - Chinese sausage
+      - lup chong
+    category: Viandes et poissons
+  saucisse-de-toulouse:
+    name: Saucisse de Toulouse
+    aliases:
+      - saucisses de Toulouse
+    category: Viandes et poissons
+  saucisse-fumee:
+    name: Saucisse fumée
+    aliases:
+      - saucisses fumées
+      - saucisse de morteau
+      - saucisse de montbéliard
+      - andouille fumée
+    category: Viandes et poissons
+    nutrition:
+      calories: 315
+      protein: 16.5
+      carbs: 1
+      fat: 27.5
+  sauge:
+    name: Sauge fraîche
+    aliases:
+      - sauge fraîche
+    category: Fruits et légumes
+    nutrition:
+      calories: 315
+      protein: 10
+      carbs: 60
+      fat: 12
+  saumon-frais:
+    name: Saumon frais
+    aliases:
+      - pavés de saumon
+      - pavé de saumon
+      - filets de saumon
+      - filet de saumon
+    category: Viandes et poissons
+    nutrition:
+      calories: 208
+      protein: 20.4
+      carbs: 0
+      fat: 13.4
+  saumon-fume:
+    name: Saumon fumé
+    aliases:
+      - saumon
+    category: Viandes et poissons
+    nutrition:
+      calories: 185
+      carbs: 0.5
+      fat: 11
+      protein: 21.5
   sel:
     name: Sel
     category: Épicerie
+    aliases:
+      - gros sel
+      - fleur de sel
+      - sel fin
+      - sel marin
+    nutrition:
+      calories: 0
+      carbs: 0
+      fat: 0
+      protein: 0
   selles-sur-cher:
     name: Selles-sur-Cher
     season:
       months:
         - 4
         - 5
-    category: Cheese
+    category: Crèmerie
+  semoule-de-ble:
+    name: Semoule de blé
+    aliases:
+      - semoule fine de blé
+      - semolino
+    category: Épicerie
+  shichimi:
+    name: Shichimi
+    aliases:
+      - shichimi togarashi
+    category: Épicerie salée
+  shiitake:
+    name: Shiitaké
+    aliases:
+      - shiitakés
+      - shiitakes
+    category: Fruits et légumes
+  shiso:
+    name: Shiso frais
+    aliases:
+      - feuilles de shiso
+    category: Herbes et épices
+  sirop-d-erable:
+    name: Sirop d'érable
+    category: Épicerie sucrée
+  skyr-nature:
+    name: Skyr nature
+    aliases:
+      - skyr
+    category: Crèmerie
   sole:
     name: Sole
     season:
@@ -1357,9 +3951,69 @@ ingredients:
         - 9
         - 10
         - 11
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Common sole (Dover sole)
+  souris-d-agneau:
+    name: Souris d'agneau
+    aliases:
+      - souris d'agneaux
+    category: Viandes et poissons
+    nutrition:
+      calories: 180
+      protein: 19.5
+      carbs: 0
+      fat: 11.5
+  spaghettoni:
+    name: Spaghettoni
+    category: Épicerie
+  sriracha:
+    name: Sriracha
+    category: Condiments
+  sriracha-mayo:
+    name: Sriracha Mayo
+    aliases:
+      - mayonnaise sriracha
+    category: Épicerie salée
+  sucre:
+    name: Sucre en poudre
+    aliases:
+      - sucre en poudre
+    category: Condiments
+    nutrition:
+      calories: 400
+      carbs: 100
+      fat: 0
+      protein: 0
+  sucre-de-palme:
+    name: Sucre de palme
+    aliases:
+      - palm sugar
+    category: Épicerie sucrée
+  sucre-en-grains:
+    name: Sucre en grains
+    aliases:
+      - sucre perlé
+      - sucre en perles
+    category: Condiments
+  sucre-glace:
+    name: Sucre glace
+    category: Condiments
+  sucre-roux:
+    name: Sucre roux
+    aliases:
+      - cassonade
+      - sucre de canne
+      - sucre candi
+    category: Condiments
+    nutrition:
+      calories: 390
+      carbs: 97.5
+      fat: 0
+      protein: 0
+  sucre-vanille:
+    name: Sucre vanillé
+    category: Condiments
   tacaud:
     name: Tacaud
     season:
@@ -1371,15 +4025,32 @@ ingredients:
         - 9
         - 10
         - 11
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Pouting (bib)
+  tahini:
+    name: Tahini
+    aliases:
+      - tahini - crème de sésame
+      - purée de sésame
+    category: Épicerie salée
+    nutrition:
+      calories: 595
+      protein: 17
+      carbs: 21
+      fat: 54
   tete-de-moine:
     name: Tête de Moine
     season:
       months:
         - 4
-    category: Cheese
+    category: Crèmerie
+  thon:
+    name: Thon au naturel
+    aliases:
+      - thon en boîte
+      - thon égoutté
+    category: Viandes et poissons
   thon-blanc:
     name: Thon blanc
     season:
@@ -1389,7 +4060,7 @@ ingredients:
         - 7
         - 8
         - 9
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Albacore tuna (longfin)
   thon-rouge:
@@ -1401,15 +4072,45 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fish & seafood
+    category: Viandes et poissons
     aliases:
       - Atlantic bluefin tuna
+  thym:
+    name: Thym
+    aliases:
+      - thym séché
+      - thym frais
+      - brins de thym
+    category: Condiments
+    nutrition:
+      calories: 276
+      protein: 9.1
+      carbs: 63.9
+      fat: 7.4
+  tobiko:
+    name: Tobiko
+    category: Viandes et poissons
+  tofu-ferme:
+    name: Tofu ferme
+    aliases:
+      - tofu extra-ferme
+    category: Épicerie
+  tomate:
+    name: Tomate
+    aliases:
+      - tomates
+    category: Fruits et légumes
+    nutrition:
+      calories: 19
+      protein: 0.8
+      carbs: 2.5
+      fat: 0.3
   tomate-ancienne:
     name: Tomate ancienne
     season:
       months:
         - 8
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Heirloom tomato
   tomate-ancienne-green-zebra:
@@ -1417,7 +4118,7 @@ ingredients:
     season:
       months:
         - 7
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Heirloom tomato (Green Zebra)
   tomate-belmandia:
@@ -1425,22 +4126,57 @@ ingredients:
     season:
       months:
         - 6
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Belmandia tomato
+  tomate-cerise:
+    name: Tomates cerises
+    aliases:
+      - tomates cerises
+      - tomates cerises rouges
+    category: Fruits et légumes
+    nutrition:
+      calories: 18
+      protein: 0.9
+      carbs: 3.9
+      fat: 0.2
+  tomate-datte-jaune:
+    name: Tomate datte jaune
+    category: Fruits et légumes
+  tomates-concassees:
+    name: Tomates concassées
+    aliases:
+      - pulpe de tomate
+      - pulpe de tomates en dés
+    category: Fruits et légumes
+    nutrition:
+      calories: 25
+      carbs: 3.8
+      fat: 0.2
+      protein: 1.2
+  tomates-sechees:
+    name: Tomates séchées
+    aliases:
+      - tomates séchées à l'huile
+    category: Épicerie
+    nutrition:
+      calories: 213
+      protein: 6
+      carbs: 30
+      fat: 8
   tomme-de-brebis:
     name: Tomme de brebis
     season:
       months:
         - 10
-    category: Cheese
+    category: Crèmerie
   tomme-de-savoie:
     name: Tomme de Savoie
     season:
       months:
         - 2
         - 3
-    category: Cheese
+    category: Crèmerie
   topinambour:
     name: Topinambour
     season:
@@ -1451,15 +4187,30 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Jerusalem artichoke
+  torsades:
+    name: Torsades
+    aliases:
+      - fusilli
+    category: Épicerie
+    nutrition:
+      calories: 355
+      carbs: 72
+      fat: 1.5
+      protein: 12.5
+  tortillas-de-ble:
+    name: Tortillas de blé
+    aliases:
+      - tortilla de blé
+    category: Épicerie
   truffe-blanche:
     name: Truffe blanche
     season:
       months:
         - 10
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - White truffle
   truffe-noire:
@@ -1469,16 +4220,22 @@ ingredients:
         - 1
         - 2
         - 12
-    category: Fruits & vegetables
+    category: Fruits et légumes
     aliases:
       - Black truffle
+  umeboshi:
+    name: Umeboshi
+    aliases:
+      - prune umeboshi
+      - prunes umeboshi
+    category: Condiments
   vacherin-fribourgeois:
     name: Vacherin fribourgeois
     season:
       months:
         - 1
         - 2
-    category: Cheese
+    category: Crèmerie
   valencay:
     name: Valençay
     season:
@@ -1493,4 +4250,130 @@ ingredients:
         - 10
         - 11
         - 12
-    category: Cheese
+    category: Crèmerie
+  viande-de-boeuf-a-mijoter:
+    name: Viande de bœuf à mijoter
+    category: Viandes et poissons
+  viande-hachee:
+    name: Viande hachée
+    aliases:
+      - viande hachée porc et boeuf
+      - viande hachée porc et bœuf
+    category: Viandes et poissons
+    nutrition:
+      calories: 240
+      protein: 19
+      carbs: 0
+      fat: 18
+  vin-blanc:
+    name: Vin blanc
+    aliases:
+      - vin blanc sec
+      - riesling
+    category: Épicerie
+  vin-de-shaoxing:
+    name: Vin de Shaoxing
+    aliases:
+      - vin de riz shaoxing
+      - vin de riz chinois
+    category: Boissons
+    nutrition:
+      calories: 120
+      protein: 1.5
+      carbs: 8
+      fat: 0
+  vin-rouge:
+    name: Vin rouge
+    aliases:
+      - vin rouge sec
+    category: Épicerie salée
+    nutrition:
+      calories: 85
+      protein: 0.1
+      carbs: 2.6
+      fat: 0
+  vinaigre-balsamique:
+    name: Vinaigre balsamique
+    aliases:
+      - vinaigre balsamique de Modène
+      - crème de vinaigre balsamique
+    category: Condiments
+    nutrition:
+      calories: 88
+      protein: 0.5
+      carbs: 17
+      fat: 0
+  vinaigre-blanc:
+    name: Vinaigre blanc
+    aliases:
+      - vinaigre
+    category: Condiments
+    nutrition:
+      calories: 18
+      carbs: 0.5
+      fat: 0
+      protein: 0
+  vinaigre-de-cidre:
+    name: Vinaigre de cidre
+    aliases:
+      - vinaigre de pomme
+    category: Condiments
+    nutrition:
+      calories: 22
+      protein: 0
+      carbs: 0.9
+      fat: 0
+  vinaigre-de-riz:
+    name: Vinaigre de riz
+    category: Condiments
+    nutrition:
+      calories: 18
+      protein: 0.1
+      carbs: 4
+      fat: 0
+  vinaigre-de-vin:
+    name: Vinaigre de vin
+    aliases:
+      - vinaigre de vin rouge
+      - vinaigre de vin blanc
+    category: Condiments
+  wasabi:
+    name: Wasabi
+    aliases:
+      - pâte de wasabi
+    category: Condiments
+    nutrition:
+      calories: 292
+      protein: 5
+      carbs: 46
+      fat: 9.5
+  whisky:
+    name: Whisky
+    category: Boissons
+    nutrition:
+      calories: 238
+      protein: 0
+      carbs: 0.1
+      fat: 0
+  yaourt-fraise-lait-entier:
+    name: Yaourt à la fraise au lait entier sucré
+    aliases:
+      - yaourt à la fraise au lait entier sucré
+    category: Crèmerie
+  yaourt-grec:
+    name: Yaourt grec nature
+    aliases:
+      - yaourt grec nature
+      - yogourt grec
+    category: Crèmerie
+  yaourt-nature:
+    name: Yaourt nature
+    aliases:
+      - yaourt
+    category: Crèmerie
+  zaatar:
+    name: Zaatar
+    aliases:
+      - za'atar
+      - mélange zaatar
+    category: Condiments
