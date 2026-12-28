@@ -892,7 +892,7 @@ ingredients:
     aliases:
       - Walnut
   oeuf:
-    name: Oeuf
+    name: Œuf
     category: Protéines
     role: main
     physical:

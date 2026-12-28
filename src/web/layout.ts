@@ -43,6 +43,7 @@ export function layout(title: string, body: string): string {
     th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #eee; vertical-align: middle; }
     .error { color: #b00020; }
     .saved { color: #2e7d32; }
+    .badge { display: inline-block; font-size: 0.85em; padding: 0.05rem 0.4rem; border: 1px solid #ccc; border-radius: 0.5rem; background: #f5f5f5; }
     button, select { font: inherit; }
     form { display: inline; }
   </style>

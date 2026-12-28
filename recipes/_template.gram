@@ -5,7 +5,8 @@ title: Omelette
 // TEMPLATE — copy this file to recipes/<your-recipe>.gram and adapt it.
 //
 // 1. Quantities are written for ONE serving: `localfood plan --servings N`
-//    passes `--scale N` through to gram, so scaling up is automatic.
+//    records the menu size, and `localfood shop` scales the quantities to it
+//    automatically when it builds the shopping list.
 // 2. Every @ingredient slug must exist in data/ingredients.yaml (validated
 //    by `localfood check`). Ingredients whose hub entry sets `role: main`
 //    — here @oeuf — drive variety and the 3-day cooldown in the planner.

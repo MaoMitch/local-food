@@ -26,9 +26,10 @@ localfood plan --confirm             # propose a week and store it as planned
 localfood shop                       # shopping list for the confirmed menu
 ```
 
-Recipes are written for **one serving**: `localfood plan --servings N` scales
-quantities automatically. Ingredients marked `role: main` in the hub drive
-variety and a 3-day cooldown (see the template).
+Recipes are written for **one serving**: `localfood plan --servings N` records
+the menu size, and `localfood shop` scales the quantities to it automatically
+when it builds the shopping list. Ingredients marked `role: main` in the hub
+drive variety and a 3-day cooldown (see the template).
 
 ## Web UI
 
@@ -69,8 +70,7 @@ boolean flag. `localfood shop` requires a confirmed menu (run
   (committed) and merged into the hub.
 - The Gram CLI is **GPL-3.0-or-later**. This project invokes it as a separate
   subprocess (`gram build`/`check`/`shop`/`import`); it never links or embeds
-  Gram code, and consumes only its JSON output — a process boundary, so the
-  GPL does not attach to this project's code.
+  Gram code, and consumes only its JSON output — a process boundary.
 
 ## Tests
 
