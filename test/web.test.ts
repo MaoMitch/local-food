@@ -251,3 +251,81 @@ test('GET /shopping flags hub-known items missing from the store', () =>
     assert.ok(html.includes('⚠️ hors liste magasin'), 'missing badge appears');
     assert.ok(!html.includes('✅ magasin'), 'nothing is stocked anymore');
   }));
+
+test('GET /recipes lists every recipe with compile status, kcal and Monday eligibility', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/recipes');
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    // One row per placeholder recipe, titles linking to the detail pages.
+    assert.ok(html.includes('<a href="/recipes/carrot-stew">Carottes mijotées</a>'));
+    assert.ok(html.includes('<a href="/recipes/ratatouille">Ratatouille</a>'));
+    assert.ok(html.includes('<a href="/recipes/roast-chicken">Poulet rôti</a>'));
+    assert.equal(count(html, '<tr>'), 4, 'header row + 3 recipe rows');
+    // carrot-stew carries the only error-severity diagnostic → red ✗ cell
+    // with the gram message in the tooltip; the other two compile clean.
+    assert.equal(count(html, 'class="error"'), 1);
+    assert.ok(html.includes('INVALID_QTY'), 'diagnostic code in the tooltip');
+    assert.equal(count(html, '>✓</td>'), 2, 'the clean recipes show a plain ✓');
+    // kcal ruling: nutrition.total.calories as-is, rounded, ~N kcal — and an
+    // em-dash cell when gram carries no nutrition at all.
+    assert.ok(html.includes('~418 kcal'), 'ratatouille shows its calories');
+    // Every hub id is stocked in withWeb → all three recipes eligible.
+    assert.equal(count(html, '✓ éligible'), 3);
+    assert.ok(!html.includes('✗ non éligible'));
+  }));
+
+test('GET /recipes/:slug renders macros, ingredients, warnings and @token step text', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/recipes/ratatouille');
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('<h1>Ratatouille</h1>'));
+    assert.ok(html.includes('<a href="/recipes">← Recettes</a>'), 'back link');
+    // Macro numbers from metrics.nutrition: total row + per-100 g row.
+    for (const value of ['418', '13.3', '19.1', '34', '67', '2.1']) {
+      assert.ok(html.includes(value), `macro value ${value} rendered`);
+    }
+    assert.ok(html.includes('couverture: 80 %'), 'coverage note from 0.8');
+    // Ingredient table joined with the hub: name, qty, mass, origin.
+    assert.ok(html.includes('<td>Tomate</td>'));
+    assert.ok(html.includes('<td>240 g</td>'), 'normalizedMass rendered with unit');
+    assert.ok(html.includes('<td>import</td>'), 'hub origin column');
+    // Warning list carries the gram UNKNOWN_MASS warning.
+    assert.ok(html.includes('UNKNOWN_MASS'));
+    // Steps as plain text: usage tokens as @id{qty unit}, timer as raw text.
+    assert.ok(html.includes('@tomate{2}'), 'qty-only token, unit omitted');
+    assert.ok(html.includes('@huile-olive{2 c. à soupe}'), 'token with unit');
+    assert.ok(html.includes('30 min'), 'timer rendered from its raw text');
+    assert.ok(html.includes('Faire revenir'), 'plain strings kept verbatim');
+  }));
+
+test('GET /recipes/:slug with an unknown slug gives a French 404, no stack trace', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/recipes/no-such-recipe');
+    assert.equal(res.status, 404);
+    const html = await res.text();
+    assert.ok(html.includes('Recette introuvable'), 'French not-found heading');
+    assert.ok(html.includes('no-such-recipe'), 'the unknown slug is echoed');
+    assert.ok(!html.includes('GramError'), 'no internal error text');
+    assert.ok(!html.includes('.ts:'), 'no stack frames');
+    assert.ok(html.includes('<a href="/recipes">'), 'nav still links home');
+  }));
+
+test('GET /recipes keeps working when a recipe carries no nutrition data', () =>
+  withWeb(async ({ app }) => {
+    // carrot-stew and roast-chicken fixtures have no metrics.nutrition.
+    const res = await app.request('/recipes');
+    assert.equal(res.status, 200, 'the list does not crash');
+    const html = await res.text();
+    assert.equal(count(html, '<td>—</td>'), 2, 'one em-dash kcal cell per nutrition-less recipe');
+    assert.ok(html.includes('Carottes mijotées'), 'the nutrition-less rows still render');
+    // Same tolerance on the detail page: nutrition and steps sections degrade
+    // to French notes, ingredients still render.
+    const detail = await app.request('/recipes/carrot-stew');
+    assert.equal(detail.status, 200);
+    const detailHtml = await detail.text();
+    assert.ok(detailHtml.includes('Pas de données nutritionnelles'), 'French em-dash note');
+    assert.ok(detailHtml.includes('Pas d’étapes'), 'no sections → French note, not a crash');
+    assert.ok(detailHtml.includes('<td>400 g</td>'), 'shopping_list still rendered');
+  }));

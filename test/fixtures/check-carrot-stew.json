@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "file": "recipes/carrot-stew.gram",
+      "uri": "file:///tmp/opencode/gram-sandbox/recipes/carrot-stew.gram"
+    }
+  ],
+  "diagnostics": [
+    {
+      "file": "recipes/carrot-stew.gram",
+      "code": "INVALID_QTY",
+      "severity": "error",
+      "message": "Invalid quantity \"beaucoup\" for \"carotte\" — expected a number.",
+      "uri": "file:///tmp/opencode/gram-sandbox/recipes/carrot-stew.gram",
+      "docUrl": "https://gram-lang.org/docs/reference/api/warnings/#invalid_qty"
+    }
+  ]
+}

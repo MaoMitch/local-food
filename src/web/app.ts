@@ -1,25 +1,25 @@
-// Hono app for the "This week" and "Shopping" pages. Every request builds
-// its state fresh from `deps` (better-sqlite3 is sync, the scale is tiny):
-// handlers open local-food.db, read, act, re-render, close. POST routes
+// Hono app for the "This week", "Shopping" and "Recipes" pages. Every request
+// builds its state fresh from `deps` (better-sqlite3 is sync, the scale is
+// tiny): handlers open local-food.db, read, act, re-render, close. POST routes
 // answer with the `#week` fragment content so htmx swaps it in place
 // (default innerHTML).
 
 import { Hono } from 'hono';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { fileURLToPath } from 'node:url';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { layout } from './layout.ts';
 import {
   getPlannedMenu, getProposedMenu, getSettings, getSlots, listDislikes,
-  listPantry, listStore, openDb, setSlotLocked,
+  listPantry, listStore, nextMonday, openDb, setSlotLocked,
   type Db, type MenuRow, type MenuSlotRow,
 } from '../db.ts';
 import { confirmWeek, listRecipeFiles, proposeMenu, rerollSlot, swapSlot } from '../menu.ts';
 import { computeShoppingList, type ShoppingRow } from '../shopping.ts';
-import { buildRecipeCached } from '../gram.ts';
+import { buildRecipeCached, checkRecipes, getRawRecipe } from '../gram.ts';
 import { loadIngredients } from '../ingredients.ts';
-import { isEligible, type PlannerContext } from '../planner.ts';
-import type { IngredientDb, RecipeSummary } from '../types.ts';
+import { isEligible, normSlug, type Eligibility, type PlannerContext } from '../planner.ts';
+import type { CheckDiagnostic, IngredientDb, RecipeSummary } from '../types.ts';
 
 export interface WebDeps {
   /** Ingredient hub yaml (gram --db); default 'data/ingredients.yaml'. */
@@ -229,6 +229,261 @@ ${sections}
   </details>`;
 }
 
+// ---------- Recipes pages ----------
+
+/**
+ * kcal ruling (binding, same as slotRow): nutrition.total.calories as-is,
+ * never servings-scaled; rounded for display. Gram may omit nutrition
+ * entirely → em dash, never a crash.
+ */
+function kcalOf(recipe: RecipeSummary): string {
+  const calories = recipe.nutrition?.total?.calories;
+  return calories === undefined ? '—' : `~${Math.round(calories)} kcal`;
+}
+
+/**
+ * One row's `gram check` status. `diags === undefined` means the check run
+ * itself failed (missing binary, unparseable JSON): the page still renders,
+ * with '—' instead of a 500. Otherwise: ✓ when clean, ✗ in red when any
+ * error-severity diagnostic, ⚠ for warnings/info only; the messages live in
+ * the title tooltip.
+ */
+function compileStatus(diags: CheckDiagnostic[] | undefined): string {
+  if (diags === undefined) return '—';
+  if (diags.length === 0) return '✓';
+  const errors = diags.filter((d) => d.severity === 'error').length;
+  const tip = esc(diags.map((d) => `[${d.severity}] ${d.code}: ${d.message}`).join('\n'));
+  const label = `${diags.length} diagnostic${diags.length > 1 ? 's' : ''}`;
+  return errors > 0
+    ? `<span class="error" title="${tip}">✗ ${label} · ${errors} erreur${errors > 1 ? 's' : ''}</span>`
+    : `<span title="${tip}">⚠ ${label}</span>`;
+}
+
+/** ✓/✗ badge against the coming Monday's planner context; reasons in the title. */
+function eligibilityBadge(eligibility: Eligibility, monday: string): string {
+  return eligibility.ok
+    ? `<span class="badge" title="Éligible le ${frDay(monday)}">✓ éligible</span>`
+    : `<span class="badge" title="${esc(eligibility.reasons.join(' · '))}">✗ non éligible</span>`;
+}
+
+/**
+ * The list page body: one row per recipe — linked title, file name, compile
+ * status, kcal per portion, and eligibility for the coming Monday (the same
+ * isEligible the planner uses, with the db toggles + opt-outs).
+ */
+async function recipesSection(db: Db, hubPath: string, recipesDir: string): Promise<string> {
+  const recipes = await compileRecipes(hubPath, recipesDir);
+  if (recipes.length === 0) {
+    return `<p>Aucune recette dans « ${esc(recipesDir)} ».</p>`;
+  }
+  // One `gram check` over every file (same shape as cli.ts's cmdCheck). A
+  // failed run degrades to per-row '—' cells instead of failing the page; on
+  // success every file gets a bucket (clean files an empty one) so '✓' only
+  // shows for recipes the check actually looked at.
+  let byFile: Map<string, CheckDiagnostic[]> | null = null;
+  try {
+    const diagnostics = await checkRecipes(recipes.map((r) => r.file), { dbPath: hubPath });
+    byFile = new Map(recipes.map((r) => [r.file, [] as CheckDiagnostic[]]));
+    for (const d of diagnostics) byFile.get(d.file)?.push(d);
+  } catch { /* keep null → '—' status cells */ }
+  const monday = nextMonday();
+  const ctx = plannerContext(db, recipes, loadIngredients(hubPath), Number(monday.slice(5, 7)));
+  const rows = recipes.map((recipe) => `      <tr>
+        <td><a href="/recipes/${esc(recipe.slug)}">${esc(recipe.title)}</a></td>
+        <td><code>${esc(basename(recipe.file))}</code></td>
+        <td>${compileStatus(byFile?.get(recipe.file))}</td>
+        <td>${kcalOf(recipe)}</td>
+        <td>${eligibilityBadge(isEligible(recipe, ctx), monday)}</td>
+      </tr>`).join('\n');
+  return `<h1>Recipes</h1>
+  <table>
+    <thead>
+      <tr><th>Recette</th><th>Fichier</th><th>Compilation</th><th>kcal / portion</th><th>Éligible — ${frDay(monday)}</th></tr>
+    </thead>
+    <tbody>
+${rows}
+    </tbody>
+  </table>`;
+}
+
+/** Narrow an unknown JSON value to a plain object (undefined otherwise). */
+function asObject(value: unknown): Record<string, unknown> | undefined {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : undefined;
+}
+
+/** Finite numbers only — nulls, strings and NaN-ish values become undefined. */
+function asNumber(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined;
+}
+
+const MONTHS_FR = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+/** Month list (1..12) → "toute l'année" for a full year, else "janv., fév."; '—' when unknown. */
+function seasonText(months: number[] | undefined): string {
+  if (months === undefined) return '—';
+  const valid = [...new Set(months.filter((m) => Number.isInteger(m) && m >= 1 && m <= 12))];
+  if (valid.length === 0) return '—';
+  if (valid.length >= 12) return "toute l'année";
+  return valid.sort((a, b) => a - b).map((m) => MONTHS_FR[m - 1]).join(', ');
+}
+
+/**
+ * One gram step's `content` → plain text: strings verbatim, ingredient usage
+ * tokens as `@name{qty unit}` (unit omitted when absent → `@tomate{2}`),
+ * timer objects as their `raw` text. Anything else is skipped.
+ */
+function stepText(content: unknown): string {
+  const parts = Array.isArray(content) ? content : [content];
+  let out = '';
+  for (const part of parts) {
+    if (typeof part === 'string') out += part;
+    else {
+      const obj = asObject(part);
+      if (obj === undefined) continue;
+      if (typeof obj.id === 'string' && obj.id !== '') {
+        const qty = asNumber(obj.qty);
+        const unit = typeof obj.unit === 'string' ? ` ${obj.unit}` : '';
+        out += `@${obj.id}{${qty ?? ''}${unit}}`;
+      } else if (typeof obj.raw === 'string') {
+        out += obj.raw;
+      }
+    }
+  }
+  return out;
+}
+
+/** Nutrition block: whole-recipe total + per 100 g + coverage note. Missing
+ * nutrition (gram omits it for some recipes) renders em dashes, never crashes. */
+function nutritionSection(result: Record<string, unknown>): string {
+  const nutrition = asObject(asObject(result.metrics)?.nutrition);
+  if (nutrition === undefined) {
+    return '  <h2>Nutrition</h2>\n  <p>Pas de données nutritionnelles —.</p>';
+  }
+  const macroRow = (label: string, side: Record<string, unknown> | undefined): string => {
+    const cell = (key: string): string => {
+      const value = asNumber(side?.[key]);
+      return value === undefined ? '—' : String(value);
+    };
+    return `      <tr><td>${label}</td><td>${cell('calories')}</td><td>${cell('protein')}</td>`
+      + `<td>${cell('carbs')}</td><td>${cell('fat')}</td></tr>`;
+  };
+  const rows = [
+    macroRow('Recette entière', asObject(nutrition.total)),
+    macroRow('Par 100 g', asObject(nutrition.per100g)),
+  ].join('\n');
+  const notes: string[] = [];
+  const coverage = asNumber(nutrition.coverage);
+  if (coverage !== undefined) notes.push(`couverture: ${Math.round(coverage * 100)} % de la masse connue`);
+  if (nutrition.isEstimate === true) notes.push('valeurs estimées');
+  const note = notes.length === 0 ? '' : `\n  <p>${esc(notes.join(' — '))}.</p>`;
+  return `  <h2>Nutrition</h2>
+  <table>
+    <thead>
+      <tr><th></th><th>kcal</th><th>Protéines (g)</th><th>Glucides (g)</th><th>Lipides (g)</th></tr>
+    </thead>
+    <tbody>
+${rows}
+    </tbody>
+  </table>${note}`;
+}
+
+/** Ingredient table from the raw shopping_list, joined with the hub for
+ * category / origin / season; unknown ids degrade to '—' cells. */
+function ingredientsSection(result: Record<string, unknown>, ingredients: IngredientDb): string {
+  const list = (Array.isArray(result.shopping_list) ? result.shopping_list : [])
+    .map(asObject)
+    .filter((item): item is Record<string, unknown> => item !== undefined);
+  if (list.length === 0) {
+    return '  <h2>Ingrédients</h2>\n  <p>Pas d’ingrédients listés —.</p>';
+  }
+  const rows = list.map((item) => {
+    const id = typeof item.id === 'string' ? item.id : '';
+    const entry = ingredients[id] ?? ingredients[normSlug(id)];
+    const qty = asNumber(item.qty);
+    const unit = typeof item.unit === 'string' ? item.unit : '';
+    const amount = qty === undefined ? '—' : `${qty}${unit === '' ? '' : ` ${unit}`}`;
+    const mass = asNumber(item.normalizedMass);
+    return `      <tr>
+        <td>${esc(entry?.name ?? (typeof item.name === 'string' ? item.name : id))}</td>
+        <td>${esc(amount)}</td>
+        <td>${mass === undefined ? '—' : `${mass} g`}</td>
+        <td>${esc(entry?.category ?? '—')}</td>
+        <td>${esc(entry?.origin ?? '—')}</td>
+        <td>${esc(seasonText(entry?.season?.months))}</td>
+      </tr>`;
+  }).join('\n');
+  return `  <h2>Ingrédients</h2>
+  <table>
+    <thead>
+      <tr><th>Ingrédient</th><th>Quantité</th><th>Masse</th><th>Catégorie</th><th>Origine</th><th>Saison</th></tr>
+    </thead>
+    <tbody>
+${rows}
+    </tbody>
+  </table>`;
+}
+
+/** Warning list (code + message); empty section omitted when there are none. */
+function warningsSection(result: Record<string, unknown>): string {
+  const warnings = (Array.isArray(result.warnings) ? result.warnings : [])
+    .map(asObject)
+    .filter((w): w is Record<string, unknown> => w !== undefined);
+  if (warnings.length === 0) return '';
+  const items = warnings.map((w) => {
+    const code = typeof w.code === 'string' ? w.code : '';
+    const message = typeof w.message === 'string' ? w.message : '';
+    return `      <li>${code === '' ? '' : `<code>${esc(code)}</code> — `}${esc(message)}</li>`;
+  }).join('\n');
+  return `  <h2>Alertes</h2>
+  <ul>
+${items}
+  </ul>`;
+}
+
+/** Steps as plain text, grouped by section title. */
+function stepsSection(result: Record<string, unknown>): string {
+  const sections = (Array.isArray(result.sections) ? result.sections : [])
+    .map(asObject)
+    .filter((s): s is Record<string, unknown> => s !== undefined);
+  if (sections.length === 0) {
+    return '  <h2>Préparation</h2>\n  <p>Pas d’étapes —.</p>';
+  }
+  const blocks = sections.map((section) => {
+    const rawTitle = typeof section.title === 'string' ? section.title : '';
+    const steps = (Array.isArray(section.steps) ? section.steps : [])
+      .map(asObject)
+      .filter((s): s is Record<string, unknown> => s !== undefined)
+      .map((step) => `      <li>${esc(stepText(step.content))}</li>`)
+      .join('\n');
+    return `  <h3>${esc(rawTitle === '' ? 'Étapes' : rawTitle)}</h3>
+  <ol>
+${steps}
+  </ol>`;
+  }).join('\n');
+  return `  <h2>Préparation</h2>
+${blocks}`;
+}
+
+/** The detail page body: title + nutrition + ingredients + warnings + steps,
+ * all read from the cached raw gram build result. */
+function recipeDetail(recipe: RecipeSummary, raw: Record<string, unknown>, ingredients: IngredientDb): string {
+  // getRawRecipe already returns the `result` object itself — do not unwrap again.
+  const result = raw;
+  const rawTitle = typeof result.title === 'string' ? result.title : '';
+  const title = rawTitle === '' ? recipe.title : rawTitle;
+  const body = [
+    nutritionSection(result),
+    ingredientsSection(result, ingredients),
+    warningsSection(result),
+    stepsSection(result),
+  ].join('\n');
+  return `  <p><a href="/recipes">← Recettes</a></p>
+  <h1>${esc(title)}</h1>
+${body}`;
+}
+
 export function createApp(deps: WebDeps = {}): Hono {
   const hubPath = deps.dbPath ?? DEFAULT_HUB;
   const recipesDir = deps.recipesDir ?? DEFAULT_RECIPES_DIR;
@@ -263,6 +518,37 @@ export function createApp(deps: WebDeps = {}): Hono {
       }
       const { rows, markdown } = await computeShoppingList(menu.id, { ...menuDeps, db });
       return c.html(layout('Shopping', shoppingSection(rows, markdown)));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/recipes', async (c) => {
+    const db = openDb();
+    try {
+      const body = await recipesSection(db, hubPath, recipesDir);
+      return c.html(layout('Recipes', body));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/recipes/:slug', async (c) => {
+    const slug = c.req.param('slug');
+    const db = openDb();
+    try {
+      const recipes = await compileRecipes(hubPath, recipesDir);
+      const recipe = recipes.find((r) => r.slug === slug);
+      if (recipe === undefined) {
+        // Friendly French 404 — no stack trace, no raw gram error text.
+        return c.html(layout('Recette introuvable',
+          '  <h1>Recette introuvable</h1>\n'
+          + `  <p>Aucune recette ne correspond à « ${esc(slug)} ». Vérifiez que le\n`
+          + `  fichier .gram correspondant existe dans « ${esc(recipesDir)} » et compile sans erreur.</p>`), 404);
+      }
+      const raw = await getRawRecipe(recipe.file, { dbPath: hubPath });
+      const body = recipeDetail(recipe, raw, loadIngredients(hubPath));
+      return c.html(layout(recipe.title, body));
     } finally {
       db.close();
     }

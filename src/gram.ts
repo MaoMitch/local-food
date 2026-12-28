@@ -58,8 +58,19 @@ export function checkArgs(files: string[], opts: GramOptions): string[] {
  * gram's JSON does not carry it. Throws GramError on bad JSON.
  */
 export function parseBuildOutput(stdout: string): RecipeSummary {
+  return parseBuildDoc(stdout).summary;
+}
+
+/**
+ * Shared parse used by parseBuildOutput and buildRecipeCached: returns both
+ * the compact summary and the raw `result` object (undefined when the doc
+ * carries none), so the cache can store the detail-page payload alongside.
+ */
+function parseBuildDoc(
+  stdout: string,
+): { summary: RecipeSummary; raw: Record<string, unknown> | undefined } {
   let doc: {
-    result?: {
+    result?: Record<string, unknown> & {
       title?: string;
       slug?: string;
       shopping_list?: unknown[];
@@ -108,7 +119,7 @@ export function parseBuildOutput(stdout: string): RecipeSummary {
       ...(n.coverage != null ? { coverage: n.coverage as number } : {}),
     };
   }
-  return summary;
+  return { summary, raw: doc.result };
 }
 
 /** Parse `gram shop --format json` output into ShopItems (`qtyDisplay` = gram's `qty`). */
@@ -232,26 +243,76 @@ export function checkRecipes(
  * default '.cache'). The path is part of the key so two distinct recipe files
  * that happen to share stats (same size, same mtime — e.g. restored by tar or
  * written in one batch) never collide on a single cache entry.
+ *
+ * Two files share the key: the compact summary (`build-<key>.json`) and the
+ * raw `result` object (`raw-<key>.json`, read by getRawRecipe for the recipe
+ * detail page). `opts.force` skips the cache read and refreshes both.
  */
 export async function buildRecipeCached(
   file: string,
-  opts: GramOptions & { cacheDir?: string },
+  opts: GramOptions & { cacheDir?: string; force?: boolean },
 ): Promise<RecipeSummary> {
   const cacheDir = opts.cacheDir ?? '.cache';
-  const [fileStat, dbStat] = await Promise.all([stat(file), stat(opts.dbPath)]);
-  const key = createHash('sha256')
-    .update(`${file}:${fileStat.mtimeMs}:${fileStat.size}:${dbStat.mtimeMs}:${dbStat.size}`)
-    .digest('hex');
+  const key = await cacheKeyFor(file, opts.dbPath);
   const cacheFile = join(cacheDir, `build-${key}.json`);
-  try {
-    const cached = await readFile(cacheFile, 'utf8');
-    return JSON.parse(cached) as RecipeSummary;
-  } catch {
-    // Cache is advisory: any read/parse failure (ENOENT, truncated or corrupt
-    // JSON from a non-atomic write) is a miss — rebuild below and overwrite.
+  if (!opts.force) {
+    try {
+      const cached = await readFile(cacheFile, 'utf8');
+      return JSON.parse(cached) as RecipeSummary;
+    } catch {
+      // Cache is advisory: any read/parse failure (ENOENT, truncated or corrupt
+      // JSON from a non-atomic write) is a miss — rebuild below and overwrite.
+    }
   }
-  const summary = await buildRecipe(file, opts);
+  const stdout = await runGram(buildRecipeArgs(file, opts), opts);
+  const { summary, raw } = parseBuildDoc(stdout);
+  summary.file = file;
   await mkdir(cacheDir, { recursive: true });
   await writeFile(cacheFile, JSON.stringify(summary));
+  if (raw !== undefined) {
+    await writeFile(join(cacheDir, `raw-${key}.json`), JSON.stringify(raw));
+  }
   return summary;
+}
+
+/** sha256 cache key: file path + file mtimeMs/size + db mtimeMs/size. */
+async function cacheKeyFor(file: string, dbPath: string): Promise<string> {
+  const [fileStat, dbStat] = await Promise.all([stat(file), stat(dbPath)]);
+  return createHash('sha256')
+    .update(`${file}:${fileStat.mtimeMs}:${fileStat.size}:${dbStat.mtimeMs}:${dbStat.size}`)
+    .digest('hex');
+}
+
+/**
+ * The full `result` object from `gram build` (title, metrics.nutrition,
+ * shopping_list, sections, warnings …), served through the same cache as
+ * buildRecipeCached. A miss (no raw sidecar — e.g. a cache written before
+ * this existed) forces one rebuild; a build that still carries no `result`
+ * throws a GramError the caller can surface.
+ */
+export async function getRawRecipe(
+  file: string,
+  opts: GramOptions & { cacheDir?: string },
+): Promise<Record<string, unknown>> {
+  const cacheDir = opts.cacheDir ?? '.cache';
+  const key = await cacheKeyFor(file, opts.dbPath);
+  const readRaw = async (): Promise<Record<string, unknown> | null> => {
+    try {
+      const raw = JSON.parse(await readFile(join(cacheDir, `raw-${key}.json`), 'utf8'));
+      return typeof raw === 'object' && raw !== null && !Array.isArray(raw)
+        ? (raw as Record<string, unknown>)
+        : null;
+    } catch {
+      return null; // miss / corrupt → caller decides to rebuild
+    }
+  };
+  let raw = await readRaw();
+  if (raw === null) {
+    await buildRecipeCached(file, { ...opts, force: true });
+    raw = await readRaw();
+  }
+  if (raw === null) {
+    throw new GramError(`gram build: aucun résultat exploitable pour ${file}.`, '');
+  }
+  return raw;
 }

@@ -181,7 +181,12 @@ test('buildRecipeCached: corrupt cache entry is treated as a miss and overwritte
     try {
       const opts = { dbPath: db, bin: fakeBin, cacheDir };
       await buildRecipeCached(recipe, opts); // populate a valid entry
-      const cacheFile = join(cacheDir, readdirSync(cacheDir)[0]);
+      // The cache dir holds two keyed files (build-<key>.json + raw-<key>.json);
+      // target the summary entry deterministically instead of readdir order.
+      const cacheFile = join(
+        cacheDir,
+        readdirSync(cacheDir).find((f) => f.startsWith('build-')) ?? '',
+      );
       writeFileSync(cacheFile, '{"result": {"tit'); // simulate a truncated write
       const summary = await buildRecipeCached(recipe, opts);
       assert.equal(summary.title, 'Ratatouille'); // rebuilt instead of throwing
