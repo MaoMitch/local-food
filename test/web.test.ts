@@ -1,0 +1,192 @@
+// Web-layer tests: Hono `app.request` against a temp fixture project. The
+// `gram` binary is shimmed via PATH (fake-gram fixture, GRAM_FIXTURE_DIR), and
+// cwd moves into the temp project so openDb()'s default 'local-food.db' and
+// buildRecipeCached's '.cache' land there. Env + cwd are restored in finally.
+// The real gram, the repo's local-food.db, and the network are never touched,
+// and no live server is started.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { delimiter } from 'node:path';
+import type { Hono } from 'hono';
+import { createApp } from '../src/web/app.ts';
+import { addStore, getPlannedMenu, getProposedMenu, getSlots, openDb } from '../src/db.ts';
+import { FIXTURE_DIR, HUB_IDS, makeFixtureProject } from './helpers.ts';
+
+/**
+ * Isolate cwd in a fixture project, seed its local-food.db with stocked stores
+ * (store gating is ON by default — the app would otherwise reject everything),
+ * shim PATH to fake gram, and build the app against the fixture paths.
+ */
+async function withWeb<T>(
+  fn: (ctx: { app: Hono }) => Promise<T>,
+  opts: { storeIds?: string[] } = {},
+): Promise<T> {
+  const project = makeFixtureProject();
+  const savedCwd = process.cwd();
+  const savedPath = process.env.PATH;
+  const savedFixtureDir = process.env.GRAM_FIXTURE_DIR;
+  process.chdir(project.dir);
+  const db = openDb(); // creates ./local-food.db in the temp cwd
+  for (const slug of opts.storeIds ?? HUB_IDS) addStore(db, slug);
+  db.close();
+  // PATH shim: MenuDeps has no bin field, so `gram` resolves via PATH.
+  process.env.PATH = project.binDir + delimiter + savedPath;
+  process.env.GRAM_FIXTURE_DIR = FIXTURE_DIR;
+  try {
+    return await fn({ app: createApp({ dbPath: project.dbPath, recipesDir: project.recipesDir }) });
+  } finally {
+    process.chdir(savedCwd);
+    process.env.PATH = savedPath;
+    if (savedFixtureDir === undefined) delete process.env.GRAM_FIXTURE_DIR;
+    else process.env.GRAM_FIXTURE_DIR = savedFixtureDir;
+    project.cleanup();
+  }
+}
+
+/** x-www-form-urlencoded POST body, like a browser <form> submission. */
+function form(fields: Record<string, string>): RequestInit {
+  return {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(fields).toString(),
+  };
+}
+
+/** Count non-overlapping occurrences of `needle` in `haystack`. */
+function count(haystack: string, needle: string): number {
+  return haystack.split(needle).length - 1;
+}
+
+test('GET / shows the empty state, seven-page nav, and the htmx script', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/');
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('Propose a week'), 'empty state offers a proposal');
+    for (const label of ['This week', 'Shopping', 'Recipes', 'Pantry', 'Store', 'Dislikes', 'Settings']) {
+      assert.ok(html.includes(label), `nav missing ${label}`);
+    }
+    assert.ok(html.includes('<script src="/htmx.min.js"></script>'));
+    assert.ok(!html.includes('<table>'), 'no week table before a proposal');
+  }));
+
+test('GET /htmx.min.js serves the bundled script from src/web/public', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/htmx.min.js');
+    assert.equal(res.status, 200);
+    assert.ok((await res.text()).includes('htmx'));
+  }));
+
+test('POST /menu/propose stores a proposed menu with 7 slots and renders the week', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/menu/propose', form({}));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('<table>'), 'fragment swaps in the week table');
+    assert.ok(html.includes('Confirm week'));
+    assert.ok(!html.includes('Propose a week'), 'empty state is replaced');
+    const db = openDb();
+    try {
+      const menu = getProposedMenu(db);
+      assert.notEqual(menu, null);
+      assert.equal(menu?.status, 'proposed');
+      const slots = getSlots(db, menu!.id);
+      assert.equal(slots.length, 7);
+      assert.ok(slots.every((slot) => slot.recipe_slug !== null), 'every slot filled');
+    } finally {
+      db.close();
+    }
+    // A fresh GET / renders the same week (state survives the request).
+    const home = await (await app.request('/')).text();
+    assert.ok(home.includes('Confirm week'));
+    assert.ok(!home.includes('Propose a week'));
+  }));
+
+test('POST /menu/reroll swaps an unlocked slot to a different recipe', () =>
+  withWeb(async ({ app }) => {
+    await app.request('/menu/propose', form({}));
+    const db = openDb();
+    const menuId = getProposedMenu(db)!.id;
+    const before = getSlots(db, menuId)[0].recipe_slug;
+    db.close();
+    const res = await app.request('/menu/reroll', form({ position: '0' }));
+    assert.equal(res.status, 200);
+    const after = openDb();
+    try {
+      assert.notEqual(getSlots(after, menuId)[0].recipe_slug, before);
+    } finally {
+      after.close();
+    }
+  }));
+
+test('locking hides the reroll button; rerolling a locked slot changes nothing', () =>
+  withWeb(async ({ app }) => {
+    const proposedHtml = await (await app.request('/menu/propose', form({}))).text();
+    assert.equal(count(proposedHtml, '↻'), 7, 'one reroll button per slot');
+    const lockedHtml = await (await app.request('/menu/lock', form({ position: '0' }))).text();
+    assert.equal(count(lockedHtml, '↻'), 6, 'locked slot loses its reroll button');
+    assert.ok(lockedHtml.includes('🔓'), 'locked slot shows the unlock affordance');
+    // No state change → the re-rendered fragment is byte-identical.
+    const rerolled = await (await app.request('/menu/reroll', form({ position: '0' }))).text();
+    assert.equal(rerolled, lockedHtml);
+    const db = openDb();
+    try {
+      const slot = getSlots(db, getProposedMenu(db)!.id)[0];
+      assert.equal(slot.locked, true, 'slot stays locked in the db');
+    } finally {
+      db.close();
+    }
+  }));
+
+test('POST /menu/swap forces the chosen recipe into the slot', () =>
+  withWeb(async ({ app }) => {
+    await app.request('/menu/propose', form({}));
+    const res = await app.request('/menu/swap', form({ position: '3', recipe: 'ratatouille' }));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('~418 kcal'), 'ratatouille fixture carries calories (as-is ruling)');
+    const db = openDb();
+    try {
+      assert.equal(getSlots(db, getProposedMenu(db)!.id)[3].recipe_slug, 'ratatouille');
+    } finally {
+      db.close();
+    }
+  }));
+
+test('POST /menu/confirm flips the menu to planned and the week becomes read-only', () =>
+  withWeb(async ({ app }) => {
+    await app.request('/menu/propose', form({}));
+    const res = await app.request('/menu/confirm', form({}));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('Week confirmed.'));
+    assert.ok(!html.includes('↻'), 'no reroll buttons once confirmed');
+    const db = openDb();
+    try {
+      assert.equal(getProposedMenu(db), null);
+      assert.equal(getPlannedMenu(db)?.status, 'planned');
+    } finally {
+      db.close();
+    }
+    // Mutating routes on a confirmed week report the missing proposal, no 500.
+    const reroll = await app.request('/menu/reroll', form({ position: '0' }));
+    assert.equal(reroll.status, 200);
+    assert.ok((await reroll.text()).includes('Aucun menu proposé'));
+  }));
+
+test('POST /menu/propose with an empty store re-renders a French error, not a 500', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/menu/propose', form({}));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('Aucune recette éligible'), 'visible French error message');
+    assert.ok(html.includes('Propose a week'), 'empty state returns so the user can retry');
+    assert.ok(!html.includes('GramError'), 'no stack trace or internal error text');
+    const db = openDb();
+    try {
+      assert.equal(getProposedMenu(db), null, 'failed proposal stores nothing');
+    } finally {
+      db.close();
+    }
+  }, { storeIds: [] }));
