@@ -8,7 +8,7 @@
 
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Db, MenuRow } from './db.ts';
+import type { Db, MenuRow, MenuSlotRow } from './db.ts';
 import {
   confirmMenu,
   createMenu,
@@ -236,4 +236,55 @@ export async function confirmWeek(menuId: number, deps?: MenuDeps): Promise<Menu
   } finally {
     dispose();
   }
+}
+
+/** Per-slug data renderMenuMarkdown needs: nothing db/gram-backed inside. */
+export interface MenuRecipeInfo {
+  title: string;
+  /**
+   * kcal ruling (binding): `nutrition.total.calories` displayed AS-IS. The
+   * build runs without --scale, so the total is one portion — do NOT multiply
+   * or divide by menu.servings here or at the call site.
+   */
+  kcal?: number;
+}
+
+const DAY_FMT = new Intl.DateTimeFormat('fr-FR', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+});
+
+/** '2026-01-05' → 'Lundi 5 janvier' (French, capitalized, no year). */
+function frDay(iso: string): string {
+  const formatted = DAY_FMT.format(new Date(`${iso}T00:00:00Z`));
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+}
+
+/**
+ * Pure Markdown rendering of a menu (no db/gram access): a '# Menu' header,
+ * then per slot `## <Weekday> <date> — <title>` followed by a `(~N kcal)`
+ * line when the slug's kcal is known. Empty slots render '— (pas de recette)'.
+ * Slot dates are start_date + position days; ends with '\n'.
+ */
+export function renderMenuMarkdown(
+  menu: Pick<MenuRow, 'start_date' | 'servings'>,
+  slots: Pick<MenuSlotRow, 'position' | 'recipe_slug'>[],
+  recipes: Record<string, MenuRecipeInfo>,
+): string {
+  const startMs = Date.parse(`${menu.start_date}T00:00:00Z`);
+  const lines = [`# Menu — semaine du ${frDay(menu.start_date)} (${menu.servings} parts)`];
+  const ordered = [...slots].sort((a, b) => a.position - b.position);
+  for (const slot of ordered) {
+    const day = frDay(
+      new Date(startMs + slot.position * 86_400_000).toISOString().slice(0, 10),
+    );
+    const slug = slot.recipe_slug;
+    const info = slug !== null ? recipes[slug] : undefined;
+    lines.push('', `## ${day} — ${info?.title ?? '(pas de recette)'}`);
+    // kcal as-is per portion (see MenuRecipeInfo.kcal): no servings scaling.
+    if (info?.kcal !== undefined) lines.push(`(~${Math.round(info.kcal)} kcal)`);
+  }
+  return `${lines.join('\n')}\n`;
 }
