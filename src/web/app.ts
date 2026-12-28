@@ -1,9 +1,10 @@
-// Hono app for the "This week", "Shopping", "Recipes", "Pantry", "Store" and
-// "Dislikes" pages. Every request builds its state fresh from `deps`
-// (better-sqlite3 is sync, the scale is tiny): handlers open local-food.db,
-// read, act, re-render, close. POST routes answer with bare fragment content
-// (`#week`, `#pantry`, `#store`, `#dislikes`) so htmx swaps it in place
-// (default innerHTML); GET routes wrap the same renderers in the layout.
+// Hono app for the "This week", "Shopping", "Recipes", "Pantry", "Store",
+// "Dislikes" and "Settings" pages. Every request builds its state fresh from
+// `deps` (better-sqlite3 is sync, the scale is tiny): handlers open
+// local-food.db, read, act, re-render, close. POST routes answer with bare
+// fragment content (`#week`, `#pantry`, `#store`, `#dislikes`, `#settings`) so
+// htmx swaps it in place (default innerHTML); GET routes wrap the same
+// renderers in the layout.
 
 import { Hono } from 'hono';
 import { serveStatic } from '@hono/node-server/serve-static';
@@ -13,7 +14,7 @@ import { layout } from './layout.ts';
 import {
   addDislike, addPantry, addStore, getPlannedMenu, getProposedMenu,
   getSettings, getSlots, listDislikes, listPantry, listStore, nextMonday,
-  openDb, removeDislike, removePantry, removeStore, setSlotLocked,
+  openDb, removeDislike, removePantry, removeStore, setSetting, setSlotLocked,
   type Db, type DislikeKind, type MenuRow, type MenuSlotRow,
 } from '../db.ts';
 import { confirmWeek, listRecipeFiles, proposeMenu, rerollSlot, swapSlot } from '../menu.ts';
@@ -623,6 +624,90 @@ ${section('recipe', 'Recettes refusées')}
 ${section('ingredient', 'Ingrédients refusés')}`;
 }
 
+// ---------- Settings page ----------
+
+/** The three db-backed toggles, in form order; each stores '1' or '0'. */
+const SETTING_TOGGLES: ReadonlyArray<readonly [key: string, label: string]> = [
+  ['seasonality', 'Privilégier les fruits et légumes de saison'],
+  ['locality', 'Privilégier les ingrédients d’origine locale'],
+  ['store_gating', 'Ne proposer que les recettes dont les ingrédients sont en magasin'],
+];
+
+/** The two numeric settings, in form order; each must arrive as an integer ≥ 1. */
+const SETTING_NUMBERS: ReadonlyArray<readonly [key: string, label: string]> = [
+  ['default_servings', 'Portions par défaut'],
+  ['slots_per_week', 'Jours de menu par semaine (1 à 7)'],
+];
+
+/** A surfaced note: 'error' (validation, nothing written) or 'saved' (all ok). */
+interface SettingsNote {
+  kind: 'error' | 'saved';
+  message: string;
+}
+
+/**
+ * Validate the submitted settings form against the five known fields. Toggle
+ * keys must arrive as exactly '1'/'0' (the rendered form always pairs each
+ * checkbox with a hidden '0' twin, so every field is present and unchecking
+ * really turns a setting off); numeric keys must be integers ≥ 1. Atomic: any
+ * invalid field → a French error note and NO writes at all.
+ */
+function settingsNote(body: Record<string, unknown>): { note: SettingsNote | null; changes: Map<string, string> } {
+  const errors: string[] = [];
+  const changes = new Map<string, string>();
+  for (const [key] of SETTING_TOGGLES) {
+    const raw = body[key];
+    if (typeof raw !== 'string' || (raw !== '0' && raw !== '1')) {
+      errors.push(`« ${key} » attendu comme case cochée (0/1).`);
+    } else {
+      changes.set(key, raw);
+    }
+  }
+  for (const [key] of SETTING_NUMBERS) {
+    const raw = body[key];
+    if (typeof raw !== 'string' || !/^\d+$/.test(raw.trim()) || Number(raw) < 1) {
+      errors.push(`« ${key} » attend un nombre entier ≥ 1.`);
+    } else {
+      changes.set(key, raw.trim());
+    }
+  }
+  if (errors.length > 0) return { note: { kind: 'error', message: errors.join(' ') }, changes };
+  return { note: null, changes };
+}
+
+/** Persist the validated changes (the five known keys only, '1'/'0' strings kept). */
+function applySettings(db: Db, changes: Map<string, string>): void {
+  for (const [key, value] of changes) setSetting(db, key, value);
+}
+
+/**
+ * The `#settings` fragment: the note line (French error, or the green 'saved'
+ * confirmation), then one form posting back to /settings. Every checkbox is
+ * preceded by a hidden '0' twin of the same name — HTML forms skip unchecked
+ * checkboxes, and without the twin an uncheck could never turn a setting off.
+ * Values render from the db, so both the GET and the POST re-render show the
+ * state that is actually stored.
+ */
+function settingsSection(db: Db, note: SettingsNote | null): string {
+  const settings = getSettings(db);
+  const noteLineHtml = note === null
+    ? ''
+    : `  <p class="${note.kind === 'saved' ? 'saved' : 'error'}">${esc(note.message)}</p>\n`;
+  const toggleRows = SETTING_TOGGLES.map(([key, label]) =>
+    `      <label><input type="hidden" name="${key}" value="0">`
+    + `<input type="checkbox" name="${key}" value="1"${settings[key] === '1' ? ' checked' : ''}> `
+    + `${esc(label)} <code>${esc(key)}</code></label>`).join('\n');
+  const numberRows = SETTING_NUMBERS.map(([key, label]) =>
+    `      <label>${esc(label)} <code>${esc(key)}</code><br>`
+    + `<input type="number" name="${key}" min="1" step="1" value="${esc(settings[key] ?? '')}"></label>`).join('\n');
+  return `${noteLineHtml}  <h1>Settings</h1>
+  <form hx-post="/settings" hx-target="#settings">
+${toggleRows}
+${numberRows}
+    <p><button type="submit">Enregistrer</button></p>
+  </form>`;
+}
+
 export function createApp(deps: WebDeps = {}): Hono {
   const hubPath = deps.dbPath ?? DEFAULT_HUB;
   const recipesDir = deps.recipesDir ?? DEFAULT_RECIPES_DIR;
@@ -917,6 +1002,31 @@ export function createApp(deps: WebDeps = {}): Hono {
     try {
       if (kind === 'recipe' || kind === 'ingredient') removeDislike(db, kind, String(slug));
       return c.html(dislikesSection(db, recipesDir, null));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/settings', async (c) => {
+    const db = openDb();
+    try {
+      const body = `<div id="settings">\n${settingsSection(db, null)}\n</div>`;
+      return c.html(layout('Settings', body));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.post('/settings', async (c) => {
+    const body = await c.req.parseBody();
+    const db = openDb();
+    try {
+      // Atomic: an invalid field surfaces a French note and writes nothing —
+      // not even the fields that passed validation.
+      const { note, changes } = settingsNote(body);
+      if (note !== null) return c.html(settingsSection(db, note));
+      applySettings(db, changes);
+      return c.html(settingsSection(db, { kind: 'saved', message: 'Paramètres enregistrés.' }));
     } finally {
       db.close();
     }

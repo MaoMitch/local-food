@@ -42,6 +42,7 @@ export function layout(title: string, body: string): string {
     table { border-collapse: collapse; width: 100%; }
     th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #eee; vertical-align: middle; }
     .error { color: #b00020; }
+    .saved { color: #2e7d32; }
     button, select { font: inherit; }
     form { display: inline; }
   </style>

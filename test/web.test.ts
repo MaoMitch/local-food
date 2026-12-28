@@ -11,8 +11,8 @@ import { delimiter } from 'node:path';
 import type { Hono } from 'hono';
 import { createApp } from '../src/web/app.ts';
 import {
-  addPantry, addStore, getPlannedMenu, getProposedMenu, getSlots, listDislikes,
-  listPantry, listStore, openDb, removeStore,
+  addPantry, addStore, getPlannedMenu, getProposedMenu, getSettings, getSlots,
+  listDislikes, listPantry, listStore, openDb, removeStore, setSetting,
 } from '../src/db.ts';
 import { loadIngredients } from '../src/ingredients.ts';
 import { FIXTURE_DIR, HUB_IDS, makeFixtureProject } from './helpers.ts';
@@ -461,5 +461,121 @@ test('POST /dislikes/add on a duplicate shows a friendly French note, never thro
       assert.equal(listDislikes(db2).length, 1, 'still a single row');
     } finally {
       db2.close();
+    }
+  }));
+
+test('GET /settings renders the form with every field at its current db value', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/settings');
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('<div id="settings">'), 'fragment target for the POST swap');
+    assert.ok(html.includes('<h1>Settings</h1>'));
+    // One hidden '0' twin per checkbox — the unchecked-checkbox pitfall guard.
+    assert.equal(count(html, 'type="hidden" name="seasonality" value="0"'), 1);
+    assert.equal(count(html, 'type="hidden" name="locality" value="0"'), 1);
+    assert.equal(count(html, 'type="hidden" name="store_gating" value="0"'), 1);
+    assert.equal(count(html, 'name="seasonality" value="1"'), 1);
+    // DEFAULT_SETTINGS: seasonality + store gating on, locality off.
+    assert.ok(html.includes('<input type="checkbox" name="seasonality" value="1" checked>'));
+    assert.ok(html.includes('<input type="checkbox" name="store_gating" value="1" checked>'));
+    assert.ok(html.includes('<input type="checkbox" name="locality" value="1">'));
+    assert.ok(html.includes('name="default_servings" min="1" step="1" value="2"'));
+    assert.ok(html.includes('name="slots_per_week" min="1" step="1" value="7"'));
+    assert.ok(html.includes('hx-post="/settings" hx-target="#settings"'));
+    assert.ok(!html.includes('class="saved"'), 'no note before any save');
+  }));
+
+test('POST /settings persists toggles and numbers, and re-renders with a saved note', () =>
+  withWeb(async ({ app }) => {
+    const fields = {
+      seasonality: '0', locality: '1', store_gating: '0',
+      default_servings: '4', slots_per_week: '3',
+    };
+    const res = await app.request('/settings', form(fields));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('Paramètres enregistrés.'), 'French saved note in the fragment');
+    assert.ok(!html.includes('class="error"'), 'no error note on success');
+    assert.ok(!html.includes('<!doctype'), 'bare fragment, no layout wrapper');
+    const db = openDb();
+    try {
+      assert.deepEqual(getSettings(db), {
+        seasonality: '0', locality: '1', store_gating: '0',
+        default_servings: '4', slots_per_week: '3',
+      });
+    } finally {
+      db.close();
+    }
+    // The re-rendered form reflects the persisted state: unchecks really
+    // uncheck, the number inputs carry the new values.
+    assert.ok(html.includes('<input type="checkbox" name="seasonality" value="1">'), 'seasonality now unchecked');
+    assert.ok(html.includes('<input type="checkbox" name="locality" value="1" checked>'));
+    assert.ok(html.includes('name="default_servings" min="1" step="1" value="4"'));
+    assert.ok(html.includes('name="slots_per_week" min="1" step="1" value="3"'));
+    // A fresh GET shows the same persisted state.
+    const fresh = await (await app.request('/settings')).text();
+    assert.ok(fresh.includes('name="default_servings" min="1" step="1" value="4"'));
+    assert.ok(!fresh.includes('name="seasonality" value="1" checked>'));
+  }));
+
+test('unchecking a toggle persists \'0\' — the hidden twin makes the field arrive', () =>
+  withWeb(async ({ app }) => {
+    // The exact body a browser sends from the rendered form: an unchecked
+    // checkbox submits nothing, so only the hidden '0' twin arrives
+    // (seasonality); a checked one submits both, '0' then '1' — Hono keeps the
+    // last value per key, so the toggle lands on '1'.
+    const body = new URLSearchParams();
+    body.append('seasonality', '0');
+    body.append('locality', '0');
+    body.append('locality', '1');
+    body.append('store_gating', '0');
+    body.append('store_gating', '1');
+    body.append('default_servings', '2');
+    body.append('slots_per_week', '7');
+    const res = await app.request('/settings', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+    });
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('Paramètres enregistrés.'), 'the uncheck is a successful save');
+    const db = openDb();
+    try {
+      const settings = getSettings(db);
+      assert.equal(settings.seasonality, '0', 'unchecking turns the toggle OFF, not "unchanged"');
+      assert.equal(settings.locality, '1', 'the checked twin survives the hidden \'0\'');
+      assert.equal(settings.store_gating, '1', 'the checked twin stays on');
+    } finally {
+      db.close();
+    }
+  }));
+
+test('POST /settings with an invalid number shows a French error and writes nothing', () =>
+  withWeb(async ({ app }) => {
+    const db0 = openDb();
+    try { assert.equal(getSettings(db0).default_servings, '2', 'starts from the default'); }
+    finally { db0.close(); }
+    // default_servings invalid AND locality valid: atomicity means even the
+    // valid field must not be written.
+    const res = await app.request('/settings', form({
+      seasonality: '1', locality: '1', store_gating: '1',
+      default_servings: '4.5', slots_per_week: '7',
+    }));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('entier ≥ 1'), 'French validation note');
+    assert.ok(html.includes('default_servings'), 'the offending field is named');
+    assert.ok(html.includes('class="error"'));
+    assert.ok(!html.includes('class="saved"'), 'no saved note alongside the error');
+    const db = openDb();
+    try {
+      assert.deepEqual(getSettings(db), {
+        seasonality: '1', locality: '0', store_gating: '1',
+        default_servings: '2', slots_per_week: '7',
+      }, 'nothing written — not even the valid locality change');
+    } finally {
+      db.close();
     }
   }));
