@@ -1,0 +1,58 @@
+---
+title: Vinaigrette moutarde de Dijon
+date_published: 2026-09-04
+date_modified: 2026-09-04
+portions: 4
+prep_time: 5 min
+total_time: 5 min
+spiciness: 1
+description: Vinaigrette soyeuse à la moutarde de Dijon, vive au vinaigre de vin blanc et équilibrée d'une pointe de sucre.
+nutrition_profile: vitality
+tags: [sauce, vinaigrette, salade, végétarien, rapide]
+source: https://www.bbcgoodfood.com/recipes/easy-salad-dressing
+author: Barney Desmazery
+scaling:
+  enabled: true
+  min_portions: 2
+  max_portions: 8
+  step: 2
+  note: Les proportions se multiplient ; fouetter à nouveau avant chaque service.
+flavors:
+  pairing: [moutarde de Dijon, huile d'olive, vinaigre de vin, salade verte]
+  notes: [acidulé, piquant, soyeux]
+  harmony: "La moutarde lie l'huile et le vinaigre tandis qu'une pointe de sucre arrondit leur vivacité."
+  tips: "Verser l'huile en filet régulier pour obtenir une émulsion lisse qui nappe les feuilles sans les détremper."
+conservation:
+  fridge_days: 30
+  freezable: false
+image: images/vinaigrette-moutarde-dijon.jpg
+image_credit:
+  author: CookiGram
+  source: https://github.com/PierreCsn/cookigram
+  license: Illustration générée par IA pour CookiGram
+  license_url: https://openai.com/policies/terms-of-use
+  modifications: Illustration originale générée pour CookiGram, redimensionnée et optimisée en JPEG 1280 × 720.
+image_generation:
+  provider: OpenAI
+  model: gpt-image-2
+  generated_at: "2026-09-05"
+  prompt_file: image-prompts/vinaigrette-moutarde-dijon.md
+---
+
+## Vinaigrette moutarde de Dijon
+
+## Former l'émulsion
+- Déposer la @moutarde de dijon{15 g} dans un #saladier{}.
+- Fouetter en ajoutant progressivement l'@huile d'olive{100 ml} pour former une base crémeuse.
+- Incorporer peu à peu le @vinaigre de vin{30 ml}.
+- Incorporer peu à peu l'@eau{5 ml} afin de détendre la sauce.
+
+## Assaisonner et conserver
+- Ajouter le @sucre{1 pincée}.
+- Ajouter le @sel{1 pincée}.
+- Fouetter ~{30 s}.
+- Transvaser dans un bocal.
+- Fermer le bocal.
+- Réfrigérer.
+- Fouetter à nouveau.
+- Napper la salade.
