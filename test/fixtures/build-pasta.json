@@ -1,0 +1,13 @@
+{
+  "result": {
+    "title": "Pasta al pomodoro",
+    "slug": "pasta",
+    "shopping_list": [
+      { "id": "pasta_secca", "name": "Pasta secca", "qty": 320, "unit": "g", "normalizedMass": 320, "isEstimate": true },
+      { "id": "pomodoro", "name": "Pomodoro", "qty": 400, "unit": "g", "normalizedMass": 400, "isEstimate": true },
+      { "id": "basilico", "name": "Basilico", "qty": 1, "unit": "mazzo" }
+    ],
+    "warnings": []
+  },
+  "missingIngredients": []
+}

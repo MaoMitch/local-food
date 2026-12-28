@@ -227,8 +227,11 @@ export function checkRecipes(
 }
 
 /**
- * buildRecipe with an on-disk cache: key = sha256(file mtimeMs+size + db
- * mtimeMs+size) → `<cacheDir>/build-<key>.json` (cacheDir default '.cache').
+ * buildRecipe with an on-disk cache: key = sha256(file path + file
+ * mtimeMs+size + db mtimeMs+size) → `<cacheDir>/build-<key>.json` (cacheDir
+ * default '.cache'). The path is part of the key so two distinct recipe files
+ * that happen to share stats (same size, same mtime — e.g. restored by tar or
+ * written in one batch) never collide on a single cache entry.
  */
 export async function buildRecipeCached(
   file: string,
@@ -237,7 +240,7 @@ export async function buildRecipeCached(
   const cacheDir = opts.cacheDir ?? '.cache';
   const [fileStat, dbStat] = await Promise.all([stat(file), stat(opts.dbPath)]);
   const key = createHash('sha256')
-    .update(`${fileStat.mtimeMs}:${fileStat.size}:${dbStat.mtimeMs}:${dbStat.size}`)
+    .update(`${file}:${fileStat.mtimeMs}:${fileStat.size}:${dbStat.mtimeMs}:${dbStat.size}`)
     .digest('hex');
   const cacheFile = join(cacheDir, `build-${key}.json`);
   try {

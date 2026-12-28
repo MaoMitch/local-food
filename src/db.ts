@@ -93,6 +93,12 @@ export function isPantry(db: Db, slug: string): boolean {
   return db.prepare('SELECT 1 AS hit FROM pantry WHERE slug = ?').get(slug) !== undefined;
 }
 
+/** All pantry slugs, sorted (row presence = membership). */
+export function listPantry(db: Db): string[] {
+  const rows = db.prepare('SELECT slug FROM pantry ORDER BY slug').all() as { slug: string }[];
+  return rows.map((row) => row.slug);
+}
+
 export function addStore(db: Db, slug: string): void {
   db.prepare('INSERT OR IGNORE INTO store_stock (slug) VALUES (?)').run(slug);
 }
@@ -103,6 +109,12 @@ export function removeStore(db: Db, slug: string): void {
 
 export function isStore(db: Db, slug: string): boolean {
   return db.prepare('SELECT 1 AS hit FROM store_stock WHERE slug = ?').get(slug) !== undefined;
+}
+
+/** All store-stock slugs, sorted (row presence = membership). */
+export function listStore(db: Db): string[] {
+  const rows = db.prepare('SELECT slug FROM store_stock ORDER BY slug').all() as { slug: string }[];
+  return rows.map((row) => row.slug);
 }
 
 /**
@@ -186,6 +198,11 @@ export function setSlotLocked(db: Db, menuId: number, position: number, locked: 
 /** Flip a menu from 'proposed' to 'planned'. */
 export function confirmMenu(db: Db, id: number): void {
   db.prepare("UPDATE menus SET status = 'planned' WHERE id = ?").run(id);
+}
+
+/** Replace a menu's proposal seed (a reroll persists the bumped seed here). */
+export function setMenuSeed(db: Db, id: number, seed: number): void {
+  db.prepare('UPDATE menus SET seed = ? WHERE id = ?').run(seed, id);
 }
 
 function latestMenu(db: Db, status: 'proposed' | 'planned'): MenuRow | null {
