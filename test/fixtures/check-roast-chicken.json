@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "file": "recipes/roast-chicken.gram",
+      "uri": "file:///tmp/opencode/gram-sandbox/recipes/roast-chicken.gram"
+    }
+  ],
+  "diagnostics": []
+}

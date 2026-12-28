@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "file": "recipes/ratatouille.gram",
+      "uri": "file:///tmp/opencode/gram-sandbox/recipes/ratatouille.gram"
+    }
+  ],
+  "diagnostics": []
+}

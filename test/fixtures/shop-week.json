@@ -1,0 +1,71 @@
+{
+  "recipeCount": 2,
+  "ingredientCount": 5,
+  "warnings": [],
+  "items": [
+    {
+      "id": "courgette",
+      "name": "Courgette",
+      "qty": "600 g",
+      "amount": 600,
+      "unit": "g",
+      "isEstimate": true,
+      "category": "Légumes",
+      "recipes": [
+        "ratatouille"
+      ]
+    },
+    {
+      "id": "huile_olive",
+      "name": "huile_olive",
+      "qty": "81 g",
+      "amount": 81,
+      "unit": "g",
+      "isEstimate": true,
+      "category": "Épicerie",
+      "recipes": [
+        "ratatouille",
+        "omelette"
+      ]
+    },
+    {
+      "id": "oeuf",
+      "name": "Oeuf",
+      "qty": "480 g",
+      "amount": 480,
+      "unit": "g",
+      "isEstimate": true,
+      "category": "Protéines",
+      "recipes": [
+        "ratatouille",
+        "omelette"
+      ]
+    },
+    {
+      "id": "sel",
+      "name": "Sel",
+      "qty": "4 pincée",
+      "amount": 4,
+      "unit": "pinch",
+      "isEstimate": false,
+      "category": "Épicerie",
+      "recipes": [
+        "ratatouille",
+        "omelette"
+      ]
+    },
+    {
+      "id": "tomate",
+      "name": "Tomate",
+      "qty": "720 g",
+      "amount": 720,
+      "unit": "g",
+      "isEstimate": true,
+      "category": "Légumes",
+      "recipes": [
+        "ratatouille",
+        "omelette"
+      ]
+    }
+  ]
+}

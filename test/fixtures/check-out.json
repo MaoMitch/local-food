@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "file": "recipes/ratatouille.gram",
+      "uri": "file:///tmp/opencode/gram-sandbox/recipes/ratatouille.gram"
+    },
+    {
+      "file": "recipes/omelette.gram",
+      "uri": "file:///tmp/opencode/gram-sandbox/recipes/omelette.gram"
+    }
+  ],
+  "diagnostics": [
+    {
+      "file": "recipes/ratatouille.gram",
+      "code": "UNKNOWN_MASS",
+      "severity": "info",
+      "message": "Cannot calculate mass for \"sel\" — omitted from nutritional totals.",
+      "uri": "file:///tmp/opencode/gram-sandbox/recipes/ratatouille.gram",
+      "docUrl": "https://gram-lang.org/docs/reference/api/warnings/#unknown_mass"
+    },
+    {
+      "file": "recipes/omelette.gram",
+      "code": "UNKNOWN_MASS",
+      "severity": "info",
+      "message": "Cannot calculate mass for \"sel\" — omitted from nutritional totals.",
+      "uri": "file:///tmp/opencode/gram-sandbox/recipes/omelette.gram",
+      "docUrl": "https://gram-lang.org/docs/reference/api/warnings/#unknown_mass"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+// Fake `gram` CLI for menu tests — never touches the real gram or the network.
+// `build <file> ...` prints the fixture keyed by file basename
+// (test/fixtures/build-<basename-without-.gram>.json); `check <files> ...`
+// merges check-<basename>.json per file and echoes back the given paths in
+// diagnostics[].file (like the real CLI); `shop ...` prints shop-week.json.
+// A missing fixture exits 1 with a stderr note.
+import { readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+
+// Tests copy this script into a temp bin dir (as `gram`), so import.meta.dirname
+// would point there; GRAM_FIXTURE_DIR (set by the test) overrides.
+const FIXTURE_DIR = process.env.GRAM_FIXTURE_DIR ?? import.meta.dirname;
+const [command, ...rest] = process.argv.slice(2);
+
+function printFixture(name) {
+  try {
+    process.stdout.write(readFileSync(join(FIXTURE_DIR, name), 'utf8'));
+  } catch {
+    process.stderr.write(`fake-gram: no fixture for ${name}\n`);
+    process.exit(1);
+  }
+}
+
+if (command === 'build') {
+  const file = rest.find((arg) => !arg.startsWith('-'));
+  if (file === undefined) {
+    process.stderr.write('fake-gram: build expects a file argument\n');
+    process.exit(2);
+  }
+  printFixture(`build-${basename(file, '.gram')}.json`);
+} else if (command === 'check') {
+  // Positional file args only: stop at the first '--' flag (the invocation
+  // ends with `--db <path> --format json`; the flag values are not files).
+  const files = [];
+  for (const arg of rest) {
+    if (arg.startsWith('-')) break;
+    files.push(arg);
+  }
+  if (files.length === 0) {
+    process.stderr.write('fake-gram: check expects a file argument\n');
+    process.exit(2);
+  }
+  // Merge the per-recipe fixtures; diagnostics[].file is rewritten to the
+  // path the argument actually had, so callers can bucket by it.
+  const doc = { version: 1, files: [], diagnostics: [] };
+  for (const file of files) {
+    const name = `check-${basename(file, '.gram')}.json`;
+    let fixture;
+    try {
+      fixture = JSON.parse(readFileSync(join(FIXTURE_DIR, name), 'utf8'));
+    } catch {
+      process.stderr.write(`fake-gram: no fixture for ${name}\n`);
+      process.exit(1);
+    }
+    doc.files.push({ file });
+    for (const d of fixture.diagnostics ?? []) doc.diagnostics.push({ ...d, file });
+  }
+  process.stdout.write(JSON.stringify(doc));
+} else if (command === 'shop') {
+  printFixture('shop-week.json');
+} else {
+  process.stderr.write(`fake-gram: unsupported command '${command ?? ''}'\n`);
+  process.exit(2);
+}
