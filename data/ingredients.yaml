@@ -1,4 +1,567 @@
 ingredients:
+  abondance:
+    name: Abondance
+    season:
+      months:
+        - 11
+    category: Cheese
+  abricot:
+    name: Abricot
+    season:
+      months:
+        - 6
+        - 7
+    category: Fruits & vegetables
+    aliases:
+      - Apricot
+  anchois:
+    name: Anchois
+    season:
+      months:
+        - 8
+        - 9
+        - 10
+    category: Fish & seafood
+    aliases:
+      - Anchovy
+  artichaut-poivrade:
+    name: Artichaut poivrade
+    season:
+      months:
+        - 4
+    category: Fruits & vegetables
+    aliases:
+      - Poivrade artichoke
+  artichaut-violet:
+    name: Artichaut violet
+    season:
+      months:
+        - 5
+    category: Fruits & vegetables
+    aliases:
+      - Purple artichoke
+  asperge-verte:
+    name: Asperge verte
+    season:
+      months:
+        - 4
+        - 5
+    category: Fruits & vegetables
+    aliases:
+      - Green asparagus
+  aubergine:
+    name: Aubergine
+    season:
+      months:
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Aubergine (eggplant)
+  aubergine-graffiti:
+    name: Aubergine graffiti
+    season:
+      months:
+        - 7
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Graffiti aubergine
+  bar:
+    name: Bar
+    season:
+      months:
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - European seabass
+  baudroie:
+    name: Baudroie
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Monkfish (anglerfish)
+  beaufort:
+    name: Beaufort
+    season:
+      months:
+        - 2
+        - 3
+        - 11
+        - 12
+    category: Cheese
+  bergamote:
+    name: Bergamote
+    season:
+      months:
+        - 1
+    category: Fruits & vegetables
+    aliases:
+      - Bergamot orange
+  betterave-chioggia:
+    name: Betterave Chioggia
+    season:
+      months:
+        - 2
+    category: Fruits & vegetables
+    aliases:
+      - Chioggia beetroot
+  blette:
+    name: Blette
+    season:
+      months:
+        - 4
+    category: Fruits & vegetables
+    aliases:
+      - Swiss chard
+  bleu-d-auvergne:
+    name: Bleu d'Auvergne
+    season:
+      months:
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+    category: Cheese
+  bleu-de-gex:
+    name: Bleu de Gex
+    season:
+      months:
+        - 1
+    category: Cheese
+  brie-de-meaux:
+    name: Brie de Meaux
+    season:
+      months:
+        - 1
+        - 2
+        - 6
+        - 10
+        - 12
+    category: Cheese
+  brillat-savarin:
+    name: Brillat-Savarin
+    season:
+      months:
+        - 1
+        - 12
+    category: Cheese
+  brocciu:
+    name: Brocciu
+    season:
+      months:
+        - 2
+    category: Cheese
+  brocoli:
+    name: Brocoli
+    season:
+      months:
+        - 9
+    category: Fruits & vegetables
+    aliases:
+      - Broccoli
+  cabecou:
+    name: Cabécou
+    season:
+      months:
+        - 3
+        - 4
+        - 5
+    category: Cheese
+  calmar:
+    name: Calmar
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Squid
+  cantal:
+    name: Cantal
+    season:
+      months:
+        - 9
+    category: Cheese
+  cantal-entre-deux:
+    name: Cantal entre-deux
+    season:
+      months:
+        - 6
+        - 8
+    category: Cheese
+  cardine:
+    name: Cardine
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Megrim
+  cardon:
+    name: Cardon
+    season:
+      months:
+        - 11
+        - 12
+    category: Fruits & vegetables
+    aliases:
+      - Cardoon
+  carotte-primeur:
+    name: Carotte primeur
+    season:
+      months:
+        - 4
+        - 5
+    category: Fruits & vegetables
+    aliases:
+      - New carrot
+  carotte-violette:
+    name: Carotte violette
+    season:
+      months:
+        - 2
+    category: Fruits & vegetables
+    aliases:
+      - Purple carrot
+  cassis:
+    name: Cassis
+    season:
+      months:
+        - 7
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Blackcurrant
+  celeri-branche:
+    name: Céleri branche
+    season:
+      months:
+        - 2
+        - 9
+        - 10
+    category: Fruits & vegetables
+    aliases:
+      - Celery
+  celeri-rave:
+    name: Céleri-rave
+    season:
+      months:
+        - 1
+    category: Fruits & vegetables
+    aliases:
+      - Celeriac
+  cerise:
+    name: Cerise
+    season:
+      months:
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Cherry
+  chabichou-du-poitou:
+    name: Chabichou du Poitou
+    season:
+      months:
+        - 4
+        - 5
+    category: Cheese
+  champignon-cepe:
+    name: Champignon cèpe
+    season:
+      months:
+        - 11
+    category: Fruits & vegetables
+    aliases:
+      - Porcini mushroom (cep)
+  champignon-girolle:
+    name: Champignon girolle
+    season:
+      months:
+        - 9
+        - 10
+    category: Fruits & vegetables
+    aliases:
+      - Chanterelle mushroom
+  chaource:
+    name: Chaource
+    season:
+      months:
+        - 7
+    category: Cheese
+  chataigne:
+    name: Châtaigne
+    season:
+      months:
+        - 10
+        - 11
+    category: Fruits & vegetables
+    aliases:
+      - Chestnut
+  chinchard:
+    name: Chinchard
+    season:
+      months:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+    category: Fish & seafood
+    aliases:
+      - Horse mackerel
+  chou-de-bruxelles:
+    name: Chou de Bruxelles
+    season:
+      months:
+        - 2
+    category: Fruits & vegetables
+    aliases:
+      - Brussels sprouts
+  chou-fleur:
+    name: Chou-fleur
+    season:
+      months:
+        - 3
+    category: Fruits & vegetables
+    aliases:
+      - Cauliflower
+  chou-frise:
+    name: Chou frisé
+    season:
+      months:
+        - 1
+    category: Fruits & vegetables
+    aliases:
+      - Savoy cabbage
+  chou-kale:
+    name: Chou kale
+    season:
+      months:
+        - 1
+    category: Fruits & vegetables
+    aliases:
+      - Kale
+  chou-romanesco:
+    name: Chou romanesco
+    season:
+      months:
+        - 9
+    category: Fruits & vegetables
+    aliases:
+      - Romanesco
+  chou-rouge:
+    name: Chou rouge
+    season:
+      months:
+        - 11
+    category: Fruits & vegetables
+    aliases:
+      - Red cabbage
+  citron:
+    name: Citron
+    season:
+      months:
+        - 3
+    category: Fruits & vegetables
+    aliases:
+      - Lemon
+  clementine:
+    name: Clémentine
+    season:
+      months:
+        - 11
+    category: Fruits & vegetables
+    aliases:
+      - Clementine
+  comte:
+    name: Comté
+    season:
+      months:
+        - 2
+        - 4
+        - 5
+        - 7
+    category: Cheese
+  comte-jeune:
+    name: Comté jeune
+    season:
+      months:
+        - 6
+        - 8
+    category: Cheese
+  comte-vieux:
+    name: Comté vieux
+    season:
+      months:
+        - 1
+        - 3
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Cheese
+  congre:
+    name: Congre
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Conger eel
+  courge:
+    name: Courge
+    season:
+      months:
+        - 9
+        - 12
+    category: Fruits & vegetables
+    aliases:
+      - Squash
+  courge-butternut:
+    name: Courge butternut
+    season:
+      months:
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fruits & vegetables
+    aliases:
+      - Butternut squash
+  courgette-fleur:
+    name: Courgette fleur
+    season:
+      months:
+        - 5
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Courgette flower
+  courgette-longue:
+    name: Courgette longue
+    season:
+      months:
+        - 7
+    category: Fruits & vegetables
+    aliases:
+      - Long courgette (zucchini)
+  crosne:
+    name: Crosne
+    season:
+      months:
+        - 1
+    category: Fruits & vegetables
+    aliases:
+      - Chinese artichoke (crosne)
+  crottin-de-chavignol:
+    name: Crottin de Chavignol
+    season:
+      months:
+        - 1
+        - 6
+        - 7
+        - 8
+        - 9
+    category: Cheese
+  dorade-grise:
+    name: Dorade grise
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Black seabream
+  eglefin:
+    name: Églefin
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Haddock
+  emmental:
+    name: Emmental
+    season:
+      months:
+        - 5
+    category: Cheese
+  endive:
+    name: Endive
+    season:
+      months:
+        - 3
+        - 4
+    category: Fruits & vegetables
+    aliases:
+      - Belgian endive
+  endive-rouge:
+    name: Endive rouge
+    season:
+      months:
+        - 1
+    category: Fruits & vegetables
+    aliases:
+      - Red endive
   farine:
     name: Farine
     category: Céréales
@@ -7,6 +570,116 @@ ingredients:
       protein: 10.3
       carbs: 76.3
       fat: 1
+  fenouil:
+    name: Fenouil
+    season:
+      months:
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Fennel
+  feve:
+    name: Fève
+    season:
+      months:
+        - 4
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Broad bean (fava bean)
+  figue:
+    name: Figue
+    season:
+      months:
+        - 7
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Fig
+  fondue-suisse:
+    name: Fondue suisse
+    season:
+      months:
+        - 1
+    category: Cheese
+  fourme-d-ambert:
+    name: Fourme d'Ambert
+    season:
+      months:
+        - 1
+        - 9
+        - 10
+    category: Cheese
+  fraise-demoiselle:
+    name: Fraise Demoiselle
+    season:
+      months:
+        - 4
+        - 5
+    category: Fruits & vegetables
+    aliases:
+      - Demoiselle strawberry
+  fraise-gariguette:
+    name: Fraise Gariguette
+    season:
+      months:
+        - 4
+        - 5
+    category: Fruits & vegetables
+    aliases:
+      - Gariguette strawberry
+  framboise:
+    name: Framboise
+    season:
+      months:
+        - 6
+        - 7
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Raspberry
+  grondin-rouge:
+    name: Grondin rouge
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Red gurnard
+  gruyere-suisse:
+    name: Gruyère suisse
+    season:
+      months:
+        - 2
+    category: Cheese
+  hareng:
+    name: Hareng
+    season:
+      months:
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+    category: Fish & seafood
+    aliases:
+      - Atlantic herring
+  haricot-vert-fin:
+    name: Haricot vert fin
+    season:
+      months:
+        - 7
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Fine green bean
   huile_olive:
     name: Huile d'olive
     category: Épicerie
@@ -18,6 +691,33 @@ ingredients:
       protein: 0
       carbs: 0
       fat: 100
+  kiwi:
+    name: Kiwi
+    season:
+      months:
+        - 3
+    category: Fruits & vegetables
+  kumquat:
+    name: Kumquat
+    season:
+      months:
+        - 1
+    category: Fruits & vegetables
+  laguiole:
+    name: Laguiole
+    season:
+      months:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Cheese
   lait:
     name: Lait
     category: Protéines
@@ -28,6 +728,169 @@ ingredients:
       protein: 3.2
       carbs: 4.8
       fat: 1.6
+  langoustine:
+    name: Langoustine
+    season:
+      months:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+    category: Fish & seafood
+    aliases:
+      - Langoustine (Norway lobster)
+  lieu-noir:
+    name: Lieu noir
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Saithe (coley)
+  limande-sole:
+    name: Limande-sole
+    season:
+      months:
+        - 9
+        - 10
+    category: Fish & seafood
+    aliases:
+      - Lemon sole
+  livarot:
+    name: Livarot
+    season:
+      months:
+        - 11
+    category: Cheese
+  mandarine:
+    name: Mandarine
+    season:
+      months:
+        - 3
+        - 12
+    category: Fruits & vegetables
+    aliases:
+      - Mandarin
+  maroilles:
+    name: Maroilles
+    season:
+      months:
+        - 6
+    category: Cheese
+  melon-charentais:
+    name: Melon charentais
+    season:
+      months:
+        - 7
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Charentais melon
+  merlan:
+    name: Merlan
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Whiting
+  merlu:
+    name: Merlu
+    season:
+      months:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+    category: Fish & seafood
+    aliases:
+      - European hake
+  mirabelle:
+    name: Mirabelle
+    season:
+      months:
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Mirabelle plum
+  mont-d-or:
+    name: Mont d'Or
+    season:
+      months:
+        - 1
+        - 11
+        - 12
+    category: Cheese
+  morbier:
+    name: Morbier
+    season:
+      months:
+        - 1
+    category: Cheese
+  munster:
+    name: Munster
+    season:
+      months:
+        - 12
+    category: Cheese
+  navet-nouveau:
+    name: Navet nouveau
+    season:
+      months:
+        - 4
+        - 5
+    category: Fruits & vegetables
+    aliases:
+      - New turnip
+  nectarine-blanche:
+    name: Nectarine blanche
+    season:
+      months:
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - White nectarine
+  nectarine-jaune:
+    name: Nectarine jaune
+    season:
+      months:
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Yellow nectarine
+  noix:
+    name: Noix
+    season:
+      months:
+        - 10
+    category: Fruits & vegetables
+    aliases:
+      - Walnut
   oeuf:
     name: Oeuf
     category: Protéines
@@ -39,6 +902,259 @@ ingredients:
       protein: 12.6
       carbs: 0.7
       fat: 9.5
+  ossau-iraty:
+    name: Ossau-Iraty
+    season:
+      months:
+        - 2
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Cheese
+  ossau-iraty-jeune:
+    name: Ossau-Iraty jeune
+    season:
+      months:
+        - 7
+    category: Cheese
+  pamplemousse:
+    name: Pamplemousse
+    season:
+      months:
+        - 1
+    category: Fruits & vegetables
+    aliases:
+      - Grapefruit
+  panais:
+    name: Panais
+    season:
+      months:
+        - 1
+    category: Fruits & vegetables
+    aliases:
+      - Parsnip
+  pasteque:
+    name: Pastèque
+    season:
+      months:
+        - 7
+    category: Fruits & vegetables
+    aliases:
+      - Watermelon
+  peche-blanche:
+    name: Pêche blanche
+    season:
+      months:
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - White peach
+  peche-jaune:
+    name: Pêche jaune
+    season:
+      months:
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Yellow peach
+  peche-sanguine:
+    name: Pêche sanguine
+    season:
+      months:
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Blood peach
+  petit-pois:
+    name: Petit pois
+    season:
+      months:
+        - 4
+        - 5
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Garden pea
+  plie-carrelet:
+    name: Plie/Carrelet
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - European plaice
+  poire-conference:
+    name: Poire conférence
+    season:
+      months:
+        - 11
+        - 12
+    category: Fruits & vegetables
+    aliases:
+      - Conference pear
+  poire-guyot:
+    name: Poire guyot
+    season:
+      months:
+        - 9
+    category: Fruits & vegetables
+    aliases:
+      - Guyot pear
+  poire-rubisgold:
+    name: Poire rubisgold
+    season:
+      months:
+        - 10
+    category: Fruits & vegetables
+    aliases:
+      - Rubisgold pear
+  poivron-sweet-palermo:
+    name: Poivron sweet palermo
+    season:
+      months:
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Sweet Palermo pepper
+  pomelo:
+    name: Pomelo
+    season:
+      months:
+        - 3
+    category: Fruits & vegetables
+  pomme-gala:
+    name: Pomme gala
+    season:
+      months:
+        - 9
+    category: Fruits & vegetables
+    aliases:
+      - Gala apple
+  pomme-pink-lady:
+    name: Pomme pink lady®
+    season:
+      months:
+        - 2
+    category: Fruits & vegetables
+    aliases:
+      - Pink Lady® apple
+  pomme-reinette:
+    name: Pomme reinette
+    season:
+      months:
+        - 10
+    category: Fruits & vegetables
+    aliases:
+      - Reinette apple
+  potimarron:
+    name: Potimarron
+    season:
+      months:
+        - 9
+        - 10
+    category: Fruits & vegetables
+    aliases:
+      - Red kuri squash
+  potiron:
+    name: Potiron
+    season:
+      months:
+        - 11
+    category: Fruits & vegetables
+    aliases:
+      - Pumpkin
+  pouligny-saint-pierre:
+    name: Pouligny-Saint-Pierre
+    season:
+      months:
+        - 8
+    category: Cheese
+  raclette:
+    name: Raclette
+    season:
+      months:
+        - 12
+    category: Cheese
+  radis:
+    name: Radis
+    season:
+      months:
+        - 3
+    category: Fruits & vegetables
+    aliases:
+      - Radish
+  radis-noir:
+    name: Radis noir
+    season:
+      months:
+        - 2
+        - 3
+    category: Fruits & vegetables
+    aliases:
+      - Black radish
+  radis-rose-botte:
+    name: Radis rose botte
+    season:
+      months:
+        - 4
+    category: Fruits & vegetables
+    aliases:
+      - Bunched pink radish
+  raie:
+    name: Raie
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Skate / ray
+  raisin-muscat:
+    name: Raisin muscat
+    season:
+      months:
+        - 9
+    category: Fruits & vegetables
+    aliases:
+      - Muscat grape
+  reblochon:
+    name: Reblochon
+    season:
+      months:
+        - 1
+        - 2
+    category: Cheese
+  rhubarbe:
+    name: Rhubarbe
+    season:
+      months:
+        - 5
+    category: Fruits & vegetables
+    aliases:
+      - Rhubarb
   riz:
     name: Riz
     category: Céréales
@@ -47,6 +1163,334 @@ ingredients:
       protein: 7.5
       carbs: 77
       fat: 0.9
+  rocamadour:
+    name: Rocamadour
+    season:
+      months:
+        - 6
+        - 8
+        - 9
+        - 10
+    category: Cheese
+  roquefort:
+    name: Roquefort
+    season:
+      months:
+        - 3
+    category: Cheese
+  rouget-barbet:
+    name: Rouget-barbet
+    season:
+      months:
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Red mullet
+  roussette:
+    name: Roussette
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Small-spotted catshark (dogfish)
+  rutabaga:
+    name: Rutabaga
+    season:
+      months:
+        - 2
+        - 11
+        - 12
+    category: Fruits & vegetables
+    aliases:
+      - Swede (rutabaga)
+  saint-felicien:
+    name: Saint-Félicien
+    season:
+      months:
+        - 7
+    category: Cheese
+  saint-marcellin:
+    name: Saint-Marcellin
+    season:
+      months:
+        - 3
+        - 4
+        - 5
+        - 7
+        - 8
+        - 9
+        - 11
+    category: Cheese
+  saint-nectaire-fermier:
+    name: Saint-Nectaire fermier
+    season:
+      months:
+        - 12
+    category: Cheese
+  saint-nectaire-laitier:
+    name: Saint-Nectaire laitier
+    season:
+      months:
+        - 4
+    category: Cheese
+  saint-pierre:
+    name: Saint-Pierre
+    season:
+      months:
+        - 4
+        - 5
+        - 6
+        - 7
+    category: Fish & seafood
+    aliases:
+      - John Dory
+  sainte-maure-de-touraine:
+    name: Sainte-Maure de Touraine
+    season:
+      months:
+        - 4
+        - 5
+        - 6
+        - 9
+    category: Cheese
+  salade-jeunes-pousses-d-epinard:
+    name: Salade jeunes pousses d'épinard
+    season:
+      months:
+        - 3
+    category: Fruits & vegetables
+    aliases:
+      - Baby spinach leaves
+  salade-jeunes-pousses-de-roquette:
+    name: Salade jeunes pousses de roquette
+    season:
+      months:
+        - 4
+    category: Fruits & vegetables
+    aliases:
+      - Baby rocket leaves
+  salade-jeunes-pousses-exquis:
+    name: Salade jeunes pousses exquis
+    season:
+      months:
+        - 7
+    category: Fruits & vegetables
+    aliases:
+      - Exquis baby leaf salad
+  salade-melange-de-jeunes-pousses:
+    name: Salade mélange de jeunes pousses
+    season:
+      months:
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Baby leaf salad mix
+  salade-melange-multifeuilles:
+    name: Salade mélange multifeuilles
+    season:
+      months:
+        - 5
+    category: Fruits & vegetables
+    aliases:
+      - Mixed leaf salad
+  salers:
+    name: Salers
+    season:
+      months:
+        - 3
+        - 6
+        - 7
+        - 8
+        - 10
+        - 11
+    category: Cheese
+  salsifis:
+    name: Salsifis
+    season:
+      months:
+        - 2
+    category: Fruits & vegetables
+    aliases:
+      - Salsify
+  sardine:
+    name: Sardine
+    season:
+      months:
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+    category: Fish & seafood
+    aliases:
+      - European pilchard (sardine)
   sel:
     name: Sel
     category: Épicerie
+  selles-sur-cher:
+    name: Selles-sur-Cher
+    season:
+      months:
+        - 4
+        - 5
+    category: Cheese
+  sole:
+    name: Sole
+    season:
+      months:
+        - 9
+        - 10
+        - 11
+    category: Fish & seafood
+    aliases:
+      - Common sole (Dover sole)
+  tacaud:
+    name: Tacaud
+    season:
+      months:
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+    category: Fish & seafood
+    aliases:
+      - Pouting (bib)
+  tete-de-moine:
+    name: Tête de Moine
+    season:
+      months:
+        - 4
+    category: Cheese
+  thon-blanc:
+    name: Thon blanc
+    season:
+      months:
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+    category: Fish & seafood
+    aliases:
+      - Albacore tuna (longfin)
+  thon-rouge:
+    name: Thon rouge
+    season:
+      months:
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Fish & seafood
+    aliases:
+      - Atlantic bluefin tuna
+  tomate-ancienne:
+    name: Tomate ancienne
+    season:
+      months:
+        - 8
+    category: Fruits & vegetables
+    aliases:
+      - Heirloom tomato
+  tomate-ancienne-green-zebra:
+    name: Tomate ancienne (Green Zebra)
+    season:
+      months:
+        - 7
+    category: Fruits & vegetables
+    aliases:
+      - Heirloom tomato (Green Zebra)
+  tomate-belmandia:
+    name: Tomate belmandia
+    season:
+      months:
+        - 6
+    category: Fruits & vegetables
+    aliases:
+      - Belmandia tomato
+  tomme-de-brebis:
+    name: Tomme de brebis
+    season:
+      months:
+        - 10
+    category: Cheese
+  tomme-de-savoie:
+    name: Tomme de Savoie
+    season:
+      months:
+        - 2
+        - 3
+    category: Cheese
+  topinambour:
+    name: Topinambour
+    season:
+      months:
+        - 1
+        - 2
+        - 3
+        - 10
+        - 11
+        - 12
+    category: Fruits & vegetables
+    aliases:
+      - Jerusalem artichoke
+  truffe-blanche:
+    name: Truffe blanche
+    season:
+      months:
+        - 10
+    category: Fruits & vegetables
+    aliases:
+      - White truffle
+  truffe-noire:
+    name: Truffe noire
+    season:
+      months:
+        - 1
+        - 2
+        - 12
+    category: Fruits & vegetables
+    aliases:
+      - Black truffle
+  vacherin-fribourgeois:
+    name: Vacherin fribourgeois
+    season:
+      months:
+        - 1
+        - 2
+    category: Cheese
+  valencay:
+    name: Valençay
+    season:
+      months:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+    category: Cheese
