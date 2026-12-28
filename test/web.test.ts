@@ -10,7 +10,11 @@ import assert from 'node:assert/strict';
 import { delimiter } from 'node:path';
 import type { Hono } from 'hono';
 import { createApp } from '../src/web/app.ts';
-import { addPantry, addStore, getPlannedMenu, getProposedMenu, getSlots, openDb, removeStore } from '../src/db.ts';
+import {
+  addPantry, addStore, getPlannedMenu, getProposedMenu, getSlots, listDislikes,
+  listPantry, listStore, openDb, removeStore,
+} from '../src/db.ts';
+import { loadIngredients } from '../src/ingredients.ts';
 import { FIXTURE_DIR, HUB_IDS, makeFixtureProject } from './helpers.ts';
 
 /**
@@ -20,7 +24,7 @@ import { FIXTURE_DIR, HUB_IDS, makeFixtureProject } from './helpers.ts';
  * the fixture paths.
  */
 async function withWeb<T>(
-  fn: (ctx: { app: Hono }) => Promise<T>,
+  fn: (ctx: { app: Hono; hubPath: string }) => Promise<T>,
   opts: { storeIds?: string[]; pantryIds?: string[] } = {},
 ): Promise<T> {
   const project = makeFixtureProject();
@@ -36,7 +40,10 @@ async function withWeb<T>(
   process.env.PATH = project.binDir + delimiter + savedPath;
   process.env.GRAM_FIXTURE_DIR = FIXTURE_DIR;
   try {
-    return await fn({ app: createApp({ dbPath: project.dbPath, recipesDir: project.recipesDir }) });
+    return await fn({
+      app: createApp({ dbPath: project.dbPath, recipesDir: project.recipesDir }),
+      hubPath: project.dbPath,
+    });
   } finally {
     process.chdir(savedCwd);
     process.env.PATH = savedPath;
@@ -328,4 +335,131 @@ test('GET /recipes keeps working when a recipe carries no nutrition data', () =>
     assert.ok(detailHtml.includes('Pas de données nutritionnelles'), 'French em-dash note');
     assert.ok(detailHtml.includes('Pas d’étapes'), 'no sections → French note, not a crash');
     assert.ok(detailHtml.includes('<td>400 g</td>'), 'shopping_list still rendered');
+  }));
+
+test('POST /pantry/add with unknown text grows the hub yaml and the pantry row', () =>
+  withWeb(async ({ app, hubPath }) => {
+    const res = await app.request('/pantry/add', form({ text: 'Quinoa' }));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('Quinoa'), 'the new row renders, checked');
+    // The hub yaml gained a minimal { name } entry…
+    const hub = loadIngredients(hubPath);
+    assert.ok(hub.quinoa !== undefined, 'yaml entry created');
+    assert.equal(hub.quinoa.name, 'Quinoa');
+    // …and the db row exists alongside it.
+    const db = openDb();
+    try {
+      assert.ok(listPantry(db).includes('quinoa'), 'pantry row added');
+    } finally {
+      db.close();
+    }
+    // Known name text resolves to the existing slug — no second yaml entry.
+    const alias = await app.request('/pantry/add', form({ text: 'Poulet' }));
+    assert.equal(alias.status, 200);
+    const hubAfter = loadIngredients(hubPath);
+    assert.equal(Object.keys(hubAfter).length, Object.keys(hub).length, 'alias add grew nothing');
+    const db2 = openDb();
+    try {
+      assert.ok(listPantry(db2).includes('poulet'), 'alias resolved to poulet');
+    } finally {
+      db2.close();
+    }
+    // Blank text: French note, no row, no yaml growth.
+    const blank = await app.request('/pantry/add', form({ text: '   ' }));
+    assert.equal(blank.status, 200);
+    const blankHtml = await blank.text();
+    assert.ok(blankHtml.includes('Saisissez un ingrédient.'), 'French note for blank input');
+    const db3 = openDb();
+    try {
+      assert.deepEqual(listPantry(db3).sort(), ['poulet', 'quinoa'], 'blank add stored nothing');
+    } finally {
+      db3.close();
+    }
+    assert.equal(Object.keys(loadIngredients(hubPath)).length, Object.keys(hub).length);
+  }));
+
+test('POST /pantry/remove deletes the db row but keeps the hub yaml entry', () =>
+  withWeb(async ({ app, hubPath }) => {
+    const res = await app.request('/pantry/remove', form({ slug: 'carotte' }));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('Carotte'), 'the ingredient still lists, now unchecked');
+    const db = openDb();
+    try {
+      assert.ok(!listPantry(db).includes('carotte'), 'pantry row deleted');
+    } finally {
+      db.close();
+    }
+    const hub = loadIngredients(hubPath);
+    assert.ok(hub.carotte !== undefined, 'yaml entry untouched by removal');
+    assert.equal(hub.carotte.name, 'Carotte');
+  }, { pantryIds: ['carotte'] }));
+
+test('POST /store/bulk parses one ingredient per line and adds them all', () =>
+  withWeb(async ({ app, hubPath }) => {
+    const res = await app.request('/store/bulk', form({ text: 'Quinoa\nLentilles\nRiz basmati\n\n' }));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    for (const name of ['Quinoa', 'Lentilles', 'Riz basmati']) {
+      assert.ok(html.includes(name), `${name} listed`);
+    }
+    const db = openDb();
+    try {
+      const store = listStore(db);
+      for (const slug of ['quinoa', 'lentilles', 'riz-basmati']) {
+        assert.ok(store.includes(slug), `${slug} stocked`);
+      }
+    } finally {
+      db.close();
+    }
+    const hub = loadIngredients(hubPath);
+    for (const slug of ['quinoa', 'lentilles', 'riz-basmati']) {
+      assert.ok(hub[slug] !== undefined, `${slug} entered the hub yaml`);
+      assert.ok(hub[slug].name.length > 0, `${slug} carries a name`);
+    }
+    // Empty paste: French note, nothing added.
+    const empty = await app.request('/store/bulk', form({ text: '  \n \n' }));
+    assert.equal(empty.status, 200);
+    assert.ok((await empty.text()).includes('Collez au moins un ingrédient.'));
+  }));
+
+test('POST /dislikes/add rejects an unknown recipe slug with a French note, no row', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/dislikes/add', form({ kind: 'recipe', text: 'bourguignon' }));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('ne correspond à aucune recette'), 'visible French error');
+    assert.ok(html.includes('bourguignon'), 'the rejected text is echoed');
+    assert.ok(!html.includes('GramError'), 'no internal error text');
+    const db = openDb();
+    try {
+      assert.deepEqual(listDislikes(db), [], 'nothing stored for the unknown slug');
+    } finally {
+      db.close();
+    }
+  }));
+
+test('POST /dislikes/add on a duplicate shows a friendly French note, never throws', () =>
+  withWeb(async ({ app }) => {
+    const first = await app.request('/dislikes/add', form({ kind: 'recipe', text: 'ratatouille' }));
+    assert.equal(first.status, 200);
+    const firstHtml = await first.text();
+    assert.ok(firstHtml.includes('hx-post="/dislikes/remove"'), 'valid slug gained a remove row');
+    const db1 = openDb();
+    try {
+      assert.deepEqual(listDislikes(db1), [{ kind: 'recipe', slug: 'ratatouille' }]);
+    } finally {
+      db1.close();
+    }
+    const second = await app.request('/dislikes/add', form({ kind: 'recipe', text: 'ratatouille' }));
+    assert.equal(second.status, 200, 'the duplicate PK violation never surfaces as a 500');
+    const html = await second.text();
+    assert.ok(html.includes('déjà dans la liste'), 'friendly duplicate note');
+    const db2 = openDb();
+    try {
+      assert.equal(listDislikes(db2).length, 1, 'still a single row');
+    } finally {
+      db2.close();
+    }
   }));

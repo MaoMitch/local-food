@@ -1,8 +1,9 @@
-// Hono app for the "This week", "Shopping" and "Recipes" pages. Every request
-// builds its state fresh from `deps` (better-sqlite3 is sync, the scale is
-// tiny): handlers open local-food.db, read, act, re-render, close. POST routes
-// answer with the `#week` fragment content so htmx swaps it in place
-// (default innerHTML).
+// Hono app for the "This week", "Shopping", "Recipes", "Pantry", "Store" and
+// "Dislikes" pages. Every request builds its state fresh from `deps`
+// (better-sqlite3 is sync, the scale is tiny): handlers open local-food.db,
+// read, act, re-render, close. POST routes answer with bare fragment content
+// (`#week`, `#pantry`, `#store`, `#dislikes`) so htmx swaps it in place
+// (default innerHTML); GET routes wrap the same renderers in the layout.
 
 import { Hono } from 'hono';
 import { serveStatic } from '@hono/node-server/serve-static';
@@ -10,14 +11,17 @@ import { fileURLToPath } from 'node:url';
 import { basename, join } from 'node:path';
 import { layout } from './layout.ts';
 import {
-  getPlannedMenu, getProposedMenu, getSettings, getSlots, listDislikes,
-  listPantry, listStore, nextMonday, openDb, setSlotLocked,
-  type Db, type MenuRow, type MenuSlotRow,
+  addDislike, addPantry, addStore, getPlannedMenu, getProposedMenu,
+  getSettings, getSlots, listDislikes, listPantry, listStore, nextMonday,
+  openDb, removeDislike, removePantry, removeStore, setSlotLocked,
+  type Db, type DislikeKind, type MenuRow, type MenuSlotRow,
 } from '../db.ts';
 import { confirmWeek, listRecipeFiles, proposeMenu, rerollSlot, swapSlot } from '../menu.ts';
 import { computeShoppingList, type ShoppingRow } from '../shopping.ts';
 import { buildRecipeCached, checkRecipes, getRawRecipe } from '../gram.ts';
-import { loadIngredients } from '../ingredients.ts';
+import {
+  addIngredient, findIngredientByAlias, loadIngredients, saveIngredients, slugify,
+} from '../ingredients.ts';
 import { isEligible, normSlug, type Eligibility, type PlannerContext } from '../planner.ts';
 import type { CheckDiagnostic, IngredientDb, RecipeSummary } from '../types.ts';
 
@@ -484,6 +488,141 @@ function recipeDetail(recipe: RecipeSummary, raw: Record<string, unknown>, ingre
 ${body}`;
 }
 
+// ---------- Pantry / Store / Dislikes pages ----------
+
+/** A surfaced validation note (French), or '' on success. Always esc()d. */
+function noteLine(note: string | null): string {
+  return note === null ? '' : `  <p class="error">${esc(note)}</p>\n`;
+}
+
+type IngredientList = 'pantry' | 'store';
+
+/**
+ * Free text → hub slug: alias/name match first (findIngredientByAlias), else
+ * slugify; text unknown to the hub gets a minimal `{ name }` entry added and
+ * the whole hub persisted back to yaml. Blank (or punctuation-only) input →
+ * null, so the handler can re-render with a French note instead of writing.
+ */
+function resolveIngredient(hubPath: string, hub: IngredientDb, text: string): string | null {
+  const trimmed = text.trim();
+  if (trimmed === '') return null;
+  const known = findIngredientByAlias(hub, trimmed);
+  if (known !== null) return known;
+  const slug = slugify(trimmed);
+  if (slug === '') return null;
+  if (hub[slug] === undefined) {
+    addIngredient(hub, slug, { name: trimmed });
+    saveIngredients(hubPath, hub);
+  }
+  return slug;
+}
+
+/**
+ * One checkbox row per known ingredient. The form's endpoint depends on the
+ * state at render time (checked → remove, unchecked → add), and the checkbox
+ * change event posts it — one form per row, hx-post toggle, no extra endpoint.
+ */
+function toggleRow(list: IngredientList, slug: string, name: string, checked: boolean): string {
+  return `      <li>
+        <form hx-post="/${list}/${checked ? 'remove' : 'add'}" hx-target="#${list}" hx-trigger="change">
+          <input type="hidden" name="slug" value="${esc(slug)}">
+          <label><input type="checkbox" ${checked ? 'checked' : ''}> ${esc(name)}</label>
+        </form>
+      </li>`;
+}
+
+/**
+ * The pantry/store fragment body: a free-text add form (plus a bulk textarea
+ * on /store), then one checkbox row per known ingredient — every hub entry
+ * sorted by name, plus any db row whose slug the hub no longer knows (its
+ * state must never disappear silently). `note` surfaces validation messages.
+ */
+function ingredientListSection(
+  db: Db, hubPath: string, list: IngredientList, note: string | null,
+): string {
+  const hub = loadIngredients(hubPath);
+  const selected = new Set(list === 'pantry' ? listPantry(db) : listStore(db));
+  const entries: [string, string][] = Object.entries(hub)
+    .map(([slug, entry]) => [slug, entry.name])
+    .sort((a, b) => a[1].localeCompare(b[1], 'fr'));
+  for (const slug of selected) {
+    if (hub[slug] === undefined) entries.push([slug, slug]);
+  }
+  const rows = entries
+    .map(([slug, name]) => toggleRow(list, slug, name, selected.has(slug)))
+    .join('\n');
+  const bulk = list === 'store'
+    ? `  <form hx-post="/store/bulk" hx-target="#store">
+    <textarea name="text" rows="4" placeholder="Un ingrédient par ligne"></textarea>
+    <button type="submit">Ajouter en vrac</button>
+  </form>
+`
+    : '';
+  return `${noteLine(note)}  <h1>${list === 'pantry' ? 'Pantry' : 'Store'}</h1>
+  <form hx-post="/${list}/add" hx-target="#${list}">
+    <input type="text" name="text" placeholder="Ajouter un ingrédient">
+    <button type="submit">Ajouter</button>
+  </form>
+${bulk}  <ul>
+${rows}
+  </ul>`;
+}
+
+/**
+ * Shared POST /pantry/add & /store/add body: a checkbox row posts `slug`, the
+ * free-text form posts `text` (alias-resolved, hub entry created when the
+ * text is unknown). Returns the French note to surface in the re-render, or
+ * null on success.
+ */
+function addListRow(
+  db: Db, hubPath: string, list: IngredientList, body: Record<string, unknown>,
+): string | null {
+  const add = list === 'pantry' ? addPantry : addStore;
+  const rawSlug = typeof body.slug === 'string' ? body.slug.trim() : '';
+  if (rawSlug !== '') {
+    add(db, rawSlug);
+    return null;
+  }
+  const text = typeof body.text === 'string' ? body.text : '';
+  const hub = loadIngredients(hubPath);
+  const slug = resolveIngredient(hubPath, hub, text);
+  if (slug === null) return 'Saisissez un ingrédient.';
+  add(db, slug);
+  return null;
+}
+
+/**
+ * The dislikes fragment: two sections (recipes / ingredients), each with a
+ * free-text add form and a remove button per row. Recipe slugs are validated
+ * against recipes/ in POST /dislikes/add, never here.
+ */
+function dislikesSection(db: Db, recipesDir: string, note: string | null): string {
+  const dislikes = listDislikes(db);
+  const section = (kind: DislikeKind, title: string): string => {
+    const rows = dislikes
+      .filter((d) => d.kind === kind)
+      .map((d) => `      <li>
+        <form hx-post="/dislikes/remove" hx-target="#dislikes">
+          <input type="hidden" name="kind" value="${kind}">
+          <input type="hidden" name="slug" value="${esc(d.slug)}">
+          <button type="submit" title="Retirer">✕</button> ${esc(d.slug)}
+        </form>
+      </li>`)
+      .join('\n');
+    const list = rows === '' ? '    <p>Rien pour l’instant.</p>' : `  <ul>\n${rows}\n  </ul>`;
+    return `  <h2>${title}</h2>
+${list}
+  <form hx-post="/dislikes/add" hx-target="#dislikes">
+    <input type="hidden" name="kind" value="${kind}">
+    <input type="text" name="text" placeholder="Ajouter…">
+    <button type="submit">Ajouter</button>
+  </form>`;
+  };
+  return `${noteLine(note)}  <h1>Dislikes</h1>
+${section('recipe', 'Recettes refusées')}
+${section('ingredient', 'Ingrédients refusés')}`;
+}
+
 export function createApp(deps: WebDeps = {}): Hono {
   const hubPath = deps.dbPath ?? DEFAULT_HUB;
   const recipesDir = deps.recipesDir ?? DEFAULT_RECIPES_DIR;
@@ -630,6 +769,154 @@ export function createApp(deps: WebDeps = {}): Hono {
         return c.html(errorSection(friendlyError(err)));
       }
       return c.html(await weekSection(db, hubPath, recipesDir));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/pantry', async (c) => {
+    const db = openDb();
+    try {
+      const body = `<div id="pantry">\n${ingredientListSection(db, hubPath, 'pantry', null)}\n</div>`;
+      return c.html(layout('Pantry', body));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.post('/pantry/add', async (c) => {
+    const body = await c.req.parseBody();
+    const db = openDb();
+    try {
+      const note = addListRow(db, hubPath, 'pantry', body);
+      return c.html(ingredientListSection(db, hubPath, 'pantry', note));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.post('/pantry/remove', async (c) => {
+    const { slug } = await c.req.parseBody();
+    const db = openDb();
+    try {
+      if (typeof slug === 'string') removePantry(db, slug);
+      return c.html(ingredientListSection(db, hubPath, 'pantry', null));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/store', async (c) => {
+    const db = openDb();
+    try {
+      const body = `<div id="store">\n${ingredientListSection(db, hubPath, 'store', null)}\n</div>`;
+      return c.html(layout('Store', body));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.post('/store/add', async (c) => {
+    const body = await c.req.parseBody();
+    const db = openDb();
+    try {
+      const note = addListRow(db, hubPath, 'store', body);
+      return c.html(ingredientListSection(db, hubPath, 'store', note));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.post('/store/remove', async (c) => {
+    const { slug } = await c.req.parseBody();
+    const db = openDb();
+    try {
+      if (typeof slug === 'string') removeStore(db, slug);
+      return c.html(ingredientListSection(db, hubPath, 'store', null));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.post('/store/bulk', async (c) => {
+    const { text } = await c.req.parseBody();
+    const raw = typeof text === 'string' ? text : '';
+    const lines = raw.split('\n').map((line) => line.trim()).filter((line) => line !== '');
+    const db = openDb();
+    try {
+      if (lines.length === 0) {
+        return c.html(ingredientListSection(db, hubPath, 'store', 'Collez au moins un ingrédient.'));
+      }
+      // One hub load for the whole paste; resolveIngredient persists the yaml
+      // per unknown line, so every slug lands in the hub and the store table.
+      const hub = loadIngredients(hubPath);
+      for (const line of lines) {
+        const slug = resolveIngredient(hubPath, hub, line);
+        if (slug !== null) addStore(db, slug);
+      }
+      return c.html(ingredientListSection(db, hubPath, 'store', null));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/dislikes', async (c) => {
+    const db = openDb();
+    try {
+      const body = `<div id="dislikes">\n${dislikesSection(db, recipesDir, null)}\n</div>`;
+      return c.html(layout('Dislikes', body));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.post('/dislikes/add', async (c) => {
+    const { kind, text } = await c.req.parseBody();
+    const listKind: DislikeKind = kind === 'recipe' ? 'recipe' : 'ingredient';
+    const raw = typeof text === 'string' ? text.trim() : '';
+    const db = openDb();
+    try {
+      if (raw === '') {
+        return c.html(dislikesSection(db, recipesDir, 'Saisissez une recette ou un ingrédient.'));
+      }
+      let slug: string;
+      if (listKind === 'recipe') {
+        // Recipe slugs must name a file in recipes/ — compare normalized on
+        // both sides ('-' vs '_'), so no gram build is needed to validate.
+        slug = slugify(raw);
+        const stems = listRecipeFiles(recipesDir).map((file) => normSlug(basename(file, '.gram')));
+        if (slug === '' || !stems.includes(normSlug(slug))) {
+          return c.html(dislikesSection(db, recipesDir,
+            `« ${raw} » ne correspond à aucune recette dans « ${recipesDir} ».`));
+        }
+      } else {
+        // Ingredient dislikes resolve like pantry free text, but never grow
+        // the hub — an opt-out is a slug, not an ingredient definition.
+        slug = findIngredientByAlias(loadIngredients(hubPath), raw) ?? slugify(raw);
+        if (slug === '') {
+          return c.html(dislikesSection(db, recipesDir, 'Saisissez une recette ou un ingrédient.'));
+        }
+      }
+      // addDislike is a plain INSERT (throws on the (kind, slug) PK) — check
+      // first so a duplicate is a friendly note, never a 500.
+      const duplicate = listDislikes(db)
+        .some((d) => d.kind === listKind && normSlug(d.slug) === normSlug(slug));
+      if (duplicate) {
+        return c.html(dislikesSection(db, recipesDir, `« ${slug} » est déjà dans la liste.`));
+      }
+      addDislike(db, listKind, slug);
+      return c.html(dislikesSection(db, recipesDir, null));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.post('/dislikes/remove', async (c) => {
+    const { kind, slug } = await c.req.parseBody();
+    const db = openDb();
+    try {
+      if (kind === 'recipe' || kind === 'ingredient') removeDislike(db, kind, String(slug));
+      return c.html(dislikesSection(db, recipesDir, null));
     } finally {
       db.close();
     }
