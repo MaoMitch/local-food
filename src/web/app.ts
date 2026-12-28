@@ -1,7 +1,8 @@
-// Hono app for the "This week" page. Every request builds its state fresh
-// from `deps` (better-sqlite3 is sync, the scale is tiny): handlers open
-// local-food.db, read, act, re-render, close. POST routes answer with the
-// `#week` fragment content so htmx swaps it in place (default innerHTML).
+// Hono app for the "This week" and "Shopping" pages. Every request builds
+// its state fresh from `deps` (better-sqlite3 is sync, the scale is tiny):
+// handlers open local-food.db, read, act, re-render, close. POST routes
+// answer with the `#week` fragment content so htmx swaps it in place
+// (default innerHTML).
 
 import { Hono } from 'hono';
 import { serveStatic } from '@hono/node-server/serve-static';
@@ -14,6 +15,7 @@ import {
   type Db, type MenuRow, type MenuSlotRow,
 } from '../db.ts';
 import { confirmWeek, listRecipeFiles, proposeMenu, rerollSlot, swapSlot } from '../menu.ts';
+import { computeShoppingList, type ShoppingRow } from '../shopping.ts';
 import { buildRecipeCached } from '../gram.ts';
 import { loadIngredients } from '../ingredients.ts';
 import { isEligible, type PlannerContext } from '../planner.ts';
@@ -180,6 +182,53 @@ function friendlyError(err: unknown): string {
 
 const NO_PROPOSED = 'Aucun menu proposé à modifier.';
 
+/** Store badges mirroring shopping.ts's BADGES (deliberately not exported). */
+const SHOP_BADGES: Record<ShoppingRow['storeStatus'], string> = {
+  ok: '✅ magasin',
+  missing: '⚠️ hors liste magasin',
+  unknown: '❓',
+};
+
+/**
+ * Shopping page body: category-grouped list (same grouping/order as the
+ * markdown: alphabetical, uncategorized last under 'Autre', rows by name),
+ * then the raw markdown in a collapsed <details> for select & copy.
+ */
+function shoppingSection(rows: ShoppingRow[], markdown: string): string {
+  if (rows.length === 0) {
+    return '  <p>Rien à acheter — votre placard couvre déjà tout le menu.</p>';
+  }
+  const groups = new Map<string, ShoppingRow[]>();
+  for (const row of rows) {
+    const category = row.category ?? 'Autre';
+    const bucket = groups.get(category);
+    if (bucket === undefined) groups.set(category, [row]);
+    else bucket.push(row);
+  }
+  const categories = [...groups.keys()].sort((a, b) => a.localeCompare(b));
+  const ordered = categories.filter((c) => c !== 'Autre');
+  if (groups.has('Autre')) ordered.push('Autre');
+
+  const sections = ordered.map((category) => {
+    const items = [...(groups.get(category) ?? [])]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((row) => `      <li>${esc(row.name)} — ${esc(row.qtyDisplay)} `
+        + `<span class="badge">${SHOP_BADGES[row.storeStatus]}</span></li>`)
+      .join('\n');
+    return `    <h3>${esc(category)}</h3>
+    <ul>
+${items}
+    </ul>`;
+  }).join('\n');
+
+  return `<h2>Shopping list</h2>
+${sections}
+  <details>
+    <summary>Version Markdown — sélectionner &amp; copier</summary>
+    <pre>${esc(markdown)}</pre>
+  </details>`;
+}
+
 export function createApp(deps: WebDeps = {}): Hono {
   const hubPath = deps.dbPath ?? DEFAULT_HUB;
   const recipesDir = deps.recipesDir ?? DEFAULT_RECIPES_DIR;
@@ -196,6 +245,24 @@ export function createApp(deps: WebDeps = {}): Hono {
     try {
       const body = `<div id="week">\n${await weekSection(db, hubPath, recipesDir)}\n</div>`;
       return c.html(layout('This week', body));
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/shopping', async (c) => {
+    const db = openDb();
+    try {
+      const menu = getPlannedMenu(db);
+      if (menu === null) {
+        // Friendly French hint instead of a silent no-op or a 500: the list
+        // only exists for a confirmed week.
+        return c.html(layout('Shopping',
+          '  <p>Aucun menu confirmé pour l’instant — proposez une semaine '
+          + 'sur <a href="/">This week</a>, puis confirmez-la.</p>'));
+      }
+      const { rows, markdown } = await computeShoppingList(menu.id, { ...menuDeps, db });
+      return c.html(layout('Shopping', shoppingSection(rows, markdown)));
     } finally {
       db.close();
     }

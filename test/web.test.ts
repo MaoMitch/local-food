@@ -10,17 +10,18 @@ import assert from 'node:assert/strict';
 import { delimiter } from 'node:path';
 import type { Hono } from 'hono';
 import { createApp } from '../src/web/app.ts';
-import { addStore, getPlannedMenu, getProposedMenu, getSlots, openDb } from '../src/db.ts';
+import { addPantry, addStore, getPlannedMenu, getProposedMenu, getSlots, openDb, removeStore } from '../src/db.ts';
 import { FIXTURE_DIR, HUB_IDS, makeFixtureProject } from './helpers.ts';
 
 /**
  * Isolate cwd in a fixture project, seed its local-food.db with stocked stores
- * (store gating is ON by default — the app would otherwise reject everything),
- * shim PATH to fake gram, and build the app against the fixture paths.
+ * (store gating is ON by default — the app would otherwise reject everything)
+ * and optional pantry items, shim PATH to fake gram, and build the app against
+ * the fixture paths.
  */
 async function withWeb<T>(
   fn: (ctx: { app: Hono }) => Promise<T>,
-  opts: { storeIds?: string[] } = {},
+  opts: { storeIds?: string[]; pantryIds?: string[] } = {},
 ): Promise<T> {
   const project = makeFixtureProject();
   const savedCwd = process.cwd();
@@ -29,6 +30,7 @@ async function withWeb<T>(
   process.chdir(project.dir);
   const db = openDb(); // creates ./local-food.db in the temp cwd
   for (const slug of opts.storeIds ?? HUB_IDS) addStore(db, slug);
+  for (const slug of opts.pantryIds ?? []) addPantry(db, slug);
   db.close();
   // PATH shim: MenuDeps has no bin field, so `gram` resolves via PATH.
   process.env.PATH = project.binDir + delimiter + savedPath;
@@ -190,3 +192,62 @@ test('POST /menu/propose with an empty store re-renders a French error, not a 50
       db.close();
     }
   }, { storeIds: [] }));
+
+test('GET /shopping without a planned menu gives a French hint and a link home', () =>
+  withWeb(async ({ app }) => {
+    const res = await app.request('/shopping');
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('Aucun menu confirmé'), 'French hint, not a silent no-op');
+    assert.ok(html.includes('<a href="/">This week</a>'), 'links back to the week page');
+    assert.ok(!html.includes('<details>'), 'nothing to collapse without a list');
+  }));
+
+test('GET /shopping renders the planned week grouped, badged, with raw markdown', () =>
+  withWeb(async ({ app }) => {
+    await app.request('/menu/propose', form({}));
+    await app.request('/menu/confirm', form({}));
+    const res = await app.request('/shopping');
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    // Category sections from shop-week.json (Épicerie sorts before Légumes).
+    assert.ok(html.indexOf('<h3>Épicerie</h3>') < html.indexOf('<h3>Légumes</h3>'));
+    assert.ok(html.includes('<h3>Protéines</h3>'));
+    assert.ok(html.includes('Courgette — 600 g'), 'row shows name + quantity');
+    // Every hub id is stocked in withWeb → all 'ok', nothing 'missing'.
+    assert.ok(html.includes('✅ magasin'));
+    assert.ok(!html.includes('⚠️ hors liste magasin'));
+    // Collapsed <details> block carries the raw checkbox markdown, escaped.
+    assert.ok(html.includes('<details>'));
+    assert.ok(html.includes('- [ ] **Courgette** — 600 g ✅ magasin'));
+    assert.ok(html.includes('<pre>'));
+  }));
+
+test('GET /shopping hides pantry items from rows and markdown alike', () =>
+  withWeb(async ({ app }) => {
+    await app.request('/menu/propose', form({}));
+    await app.request('/menu/confirm', form({}));
+    const db = openDb();
+    try { addPantry(db, 'sel'); } finally { db.close(); }
+    const html = await (await app.request('/shopping')).text();
+    assert.ok(!html.includes('**Sel**'), 'pantry sel is out of the markdown');
+    assert.ok(!html.includes('Sel — 4 pincée'), 'and out of the visible rows');
+    assert.ok(html.includes('**Courgette**'), 'the other items remain');
+  }));
+
+test('GET /shopping flags hub-known items missing from the store', () =>
+  withWeb(async ({ app }) => {
+    await app.request('/menu/propose', form({}));
+    await app.request('/menu/confirm', form({}));
+    // Empty the store after confirming: the hub still knows every item, so
+    // they all become 'missing' rather than 'unknown'.
+    const db = openDb();
+    try {
+      for (const slug of HUB_IDS) removeStore(db, slug);
+    } finally {
+      db.close();
+    }
+    const html = await (await app.request('/shopping')).text();
+    assert.ok(html.includes('⚠️ hors liste magasin'), 'missing badge appears');
+    assert.ok(!html.includes('✅ magasin'), 'nothing is stocked anymore');
+  }));
