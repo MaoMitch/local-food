@@ -243,8 +243,9 @@ export async function buildRecipeCached(
   try {
     const cached = await readFile(cacheFile, 'utf8');
     return JSON.parse(cached) as RecipeSummary;
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
+  } catch {
+    // Cache is advisory: any read/parse failure (ENOENT, truncated or corrupt
+    // JSON from a non-atomic write) is a miss — rebuild below and overwrite.
   }
   const summary = await buildRecipe(file, opts);
   await mkdir(cacheDir, { recursive: true });

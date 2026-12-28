@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync, writeFileSync, utimesSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, rmSync, writeFileSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -162,6 +162,32 @@ test('buildRecipeCached: hits cache until recipe file changes', async () => {
       utimesSync(recipe, future, future);
       await buildRecipeCached(recipe, opts);
       assert.equal(readFileSync(counter, 'utf8').trim().split('\n').length, 2);
+    } finally {
+      delete process.env.GRAM_FIXTURE;
+      delete process.env.GRAM_COUNTER;
+    }
+  });
+});
+
+test('buildRecipeCached: corrupt cache entry is treated as a miss and overwritten', async () => {
+  await inTempDir(async (dir) => {
+    const recipe = join(dir, 'ratatouille.gram');
+    const db = join(dir, 'ingredients.yaml');
+    const counter = join(dir, 'counter.log');
+    const cacheDir = join(dir, 'cache');
+    writeFileSync(recipe, '---\ntitle: Ratatouille\n---\n');
+    writeFileSync(db, 'ingredients: {}\n');
+    useFakeBin(buildFixture, counter);
+    try {
+      const opts = { dbPath: db, bin: fakeBin, cacheDir };
+      await buildRecipeCached(recipe, opts); // populate a valid entry
+      const cacheFile = join(cacheDir, readdirSync(cacheDir)[0]);
+      writeFileSync(cacheFile, '{"result": {"tit'); // simulate a truncated write
+      const summary = await buildRecipeCached(recipe, opts);
+      assert.equal(summary.title, 'Ratatouille'); // rebuilt instead of throwing
+      assert.equal(readFileSync(counter, 'utf8').trim().split('\n').length, 2); // one extra spawn
+      const repaired = JSON.parse(readFileSync(cacheFile, 'utf8'));
+      assert.equal(repaired.title, 'Ratatouille'); // cache entry overwritten and valid
     } finally {
       delete process.env.GRAM_FIXTURE;
       delete process.env.GRAM_COUNTER;
