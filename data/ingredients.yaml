@@ -1,0 +1,52 @@
+ingredients:
+  farine:
+    name: Farine
+    category: Céréales
+    nutrition:
+      calories: 364
+      protein: 10.3
+      carbs: 76.3
+      fat: 1
+  huile_olive:
+    name: Huile d'olive
+    category: Épicerie
+    origin: fr
+    physical:
+      density: 0.91
+    nutrition:
+      calories: 884
+      protein: 0
+      carbs: 0
+      fat: 100
+  lait:
+    name: Lait
+    category: Protéines
+    physical:
+      density: 1.03
+    nutrition:
+      calories: 47
+      protein: 3.2
+      carbs: 4.8
+      fat: 1.6
+  oeuf:
+    name: Oeuf
+    category: Protéines
+    role: main
+    physical:
+      unit_weight: 60
+    nutrition:
+      calories: 143
+      protein: 12.6
+      carbs: 0.7
+      fat: 9.5
+  riz:
+    name: Riz
+    category: Céréales
+    nutrition:
+      calories: 344
+      protein: 7.5
+      carbs: 77
+      fat: 0.9
+  sel:
+    name: Sel
+    category: Épicerie
