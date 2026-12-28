@@ -1,6 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isEligible, normSlug } from '../src/planner.ts';
+import {
+  DEFAULT_COOLDOWN,
+  isEligible,
+  normSlug,
+  proposeWeek,
+  rankCandidates,
+  resolveMainIngredient,
+} from '../src/planner.ts';
 import type { PlannerContext } from '../src/planner.ts';
 import type { IngredientDb, IngredientUsage, RecipeSummary } from '../src/types.ts';
 
@@ -159,4 +166,129 @@ test('all filters combine: reasons accumulate in rule order', () => {
     'seasonality',
     'locality',
   ]);
+});
+
+// --- Task 7: main ingredient, ranking, week proposal -----------------------
+
+const MASS_DB: IngredientDb = {
+  boeuf: { name: 'Bœuf', role: 'main' },
+  poulet: { name: 'Poulet', role: 'main' },
+  poisson: { name: 'Poisson', role: 'main' },
+  tofu: { name: 'Tofu', role: 'main' },
+  sel: { name: 'Sel' },
+  tomate: { name: 'Tomate' },
+  oignon: { name: 'Oignon' },
+};
+
+function mainRecipe(slug: string, mainId: string): RecipeSummary {
+  return {
+    slug,
+    title: slug,
+    file: `recipes/${slug}.gram`,
+    ingredients: [
+      { id: mainId, name: mainId, normalizedMass: 200 },
+      { id: 'sel', name: 'Sel' },
+    ],
+    warnings: [],
+    missingIngredients: [],
+  };
+}
+
+const FOUR: RecipeSummary[] = [
+  mainRecipe('plat-boeuf', 'boeuf'),
+  mainRecipe('plat-poulet', 'poulet'),
+  mainRecipe('plat-poisson', 'poisson'),
+  mainRecipe('plat-tofu', 'tofu'),
+];
+const FOUR_SLUGS = new Set(FOUR.map((r) => r.slug));
+
+function weekCtx(overrides: Partial<PlannerContext> = {}): PlannerContext {
+  return ctx({ ingredients: MASS_DB, ...overrides });
+}
+
+test('resolveMainIngredient prefers role:main over a heavier non-main', () => {
+  const r = recipe([
+    { id: 'sel', name: 'Sel', normalizedMass: 500 },
+    { id: 'boeuf', name: 'Bœuf', normalizedMass: 200 },
+  ]);
+  assert.equal(resolveMainIngredient(r, MASS_DB), 'boeuf');
+});
+
+test('resolveMainIngredient falls back to the heaviest ingredient when none is tagged', () => {
+  const r = recipe([
+    { id: 'tomate', name: 'Tomate', normalizedMass: 150 },
+    { id: 'oignon', name: 'Oignon', normalizedMass: 300 },
+    { id: 'sel', name: 'Sel', normalizedMass: 5 },
+  ]);
+  assert.equal(resolveMainIngredient(r, MASS_DB), 'oignon');
+});
+
+test('resolveMainIngredient treats missing mass as 0 among role:mains', () => {
+  const r = recipe([
+    { id: 'boeuf', name: 'Bœuf' },
+    { id: 'poulet', name: 'Poulet', normalizedMass: 100 },
+  ]);
+  assert.equal(resolveMainIngredient(r, MASS_DB), 'poulet');
+});
+
+test('resolveMainIngredient returns null when no ingredient has mass data', () => {
+  const r = recipe([{ id: 'tomate', name: 'Tomate' }, { id: 'sel', name: 'Sel' }]);
+  assert.equal(resolveMainIngredient(r, MASS_DB), null);
+});
+
+test('rankCandidates: score = rng() * 0.25 − 0.3 × main count; null main is exempt', () => {
+  const mainsInWeek = new Map([['boeuf', 2]]);
+  const noMass = recipe([{ id: 'tomate', name: 'Tomate' }, { id: 'sel', name: 'Sel' }]);
+  const ranked = rankCandidates([mainRecipe('plat-boeuf', 'boeuf'), noMass], weekCtx(), {
+    rng: () => 0.5,
+    mainsInWeek,
+  });
+  // 0.5 * 0.25 = 0.125; boeuf penalty 2 * 0.3 = 0.6.
+  assert.equal(ranked[0].main, 'boeuf');
+  assert.ok(Math.abs(ranked[0].score - (0.125 - 0.6)) < 1e-9);
+  assert.equal(ranked[1].main, null);
+  assert.equal(ranked[1].score, 0.125);
+});
+
+test('proposeWeek: different seeds give different orders, both valid', () => {
+  const c = weekCtx();
+  const a = proposeWeek(FOUR, c, { seed: 1 });
+  const b = proposeWeek(FOUR, c, { seed: 2 });
+  assert.equal(a.length, 7);
+  assert.equal(b.length, 7);
+  for (const slug of [...a, ...b]) assert.ok(FOUR_SLUGS.has(slug), `unknown slug ${slug}`);
+  assert.notDeepEqual(a, b);
+});
+
+test('proposeWeek: slots parameter controls the proposal length', () => {
+  assert.equal(proposeWeek(FOUR, weekCtx(), { seed: 1, slots: 3 }).length, 3);
+});
+
+test('proposeWeek: cooldown respected when alternatives exist', () => {
+  const out = proposeWeek(FOUR, weekCtx(), { seed: 5 });
+  const mainOf = new Map(FOUR.map((r) => [r.slug, r.ingredients[0].id]));
+  for (let i = 0; i < out.length; i++) {
+    for (let j = Math.max(0, i - DEFAULT_COOLDOWN); j < i; j++) {
+      assert.notEqual(
+        mainOf.get(out[i]),
+        mainOf.get(out[j]),
+        `main repeats within cooldown at positions ${j},${i}`,
+      );
+    }
+  }
+});
+
+test('proposeWeek: a single eligible recipe repeats for all slots', () => {
+  const out = proposeWeek([mainRecipe('seul', 'boeuf')], weekCtx(), { seed: 1 });
+  assert.deepEqual(out, Array(7).fill('seul'));
+});
+
+test('proposeWeek: same seed produces identical output', () => {
+  const c = weekCtx();
+  assert.deepEqual(proposeWeek(FOUR, c, { seed: 42 }), proposeWeek(FOUR, c, { seed: 42 }));
+});
+
+test('proposeWeek: no eligible recipes yields an empty proposal', () => {
+  const c = weekCtx({ dislikedRecipes: new Set(FOUR.map((r) => r.slug)) });
+  assert.deepEqual(proposeWeek(FOUR, c, { seed: 1 }), []);
 });
