@@ -1,0 +1,14 @@
+{
+  "name": "local-food",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": { "localfood": "./src/cli.ts" },
+  "scripts": { "test": "node --test", "start": "node src/web/index.ts" },
+  "engines": { "node": ">=23.6" },
+  "dependencies": {
+    "better-sqlite3": "^12", "hono": "^4", "yaml": "^2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7", "@types/node": "^26"
+  }
+}
