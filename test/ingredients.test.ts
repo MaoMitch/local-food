@@ -10,6 +10,7 @@ import {
   addIngredient,
   findIngredientByAlias,
 } from '../src/ingredients.ts';
+import type { IngredientDb } from '../src/types.ts';
 
 function inTempDir(fn: (dir: string) => void): void {
   const dir = mkdtempSync(join(tmpdir(), 'local-food-test-'));
@@ -84,7 +85,7 @@ test('saveIngredients → loadIngredients round-trip keeps sorted keys', () => {
 });
 
 test('addIngredient: inserts new, merges per-field with entry winning', () => {
-  const db = { tomate: { name: 'Tomate', category: 'Légumes' } };
+  const db: IngredientDb = { tomate: { name: 'Tomate', category: 'Légumes' } };
   addIngredient(db, 'sel', { name: 'Sel', category: 'Épicerie' });
   assert.deepEqual(db.sel, { name: 'Sel', category: 'Épicerie' });
   addIngredient(db, 'tomate', { name: 'Tomate cerise', origin: 'local' });

@@ -81,7 +81,8 @@ boolean flag. `localfood shop` requires a confirmed menu (run
 ## Tests
 
 ```bash
-npm test   # node --test; no real gram needed (fake-gram fixtures)
+npm test   # typecheck (tsc --noEmit) then node --test; no real gram needed
+           # (fake-gram fixtures); npm run typecheck runs the check alone
 ```
 
 ## Credits

@@ -544,7 +544,7 @@ function ingredientListSection(
   const hub = loadIngredients(hubPath);
   const selected = new Set(list === 'pantry' ? listPantry(db) : listStore(db));
   const entries: [string, string][] = Object.entries(hub)
-    .map(([slug, entry]) => [slug, entry.name])
+    .map(([slug, entry]) => [slug, entry.name] as [string, string])
     .sort((a, b) => a[1].localeCompare(b[1], 'fr'));
   for (const slug of selected) {
     if (hub[slug] === undefined) entries.push([slug, slug]);

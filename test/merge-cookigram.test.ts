@@ -26,7 +26,9 @@ const THEIRS: IngredientDb = {
     category: 'Fruits et légumes',
     nutrition: { calories: 40 },
   },
-};
+  // raw CookiGram YAML shapes: partial nutrition, gram-only extra keys;
+  // the double assertion models untyped yaml input, not a typed IngredientDb
+} as unknown as IngredientDb;
 
 test('new entries: category mapped, gram-only keys dropped, name preserved', () => {
   const out = mergeCookiGram({}, THEIRS);
@@ -67,7 +69,7 @@ test('overlapping slugs: keep ours, absorb aliases (case-insensitive dedupe) and
 
 test('existing nutrition is NOT overwritten by theirs', () => {
   const out = mergeCookiGram(
-    { ail: { name: 'Ail', nutrition: { calories: 999 } } },
+    { ail: { name: 'Ail', nutrition: { calories: 999 } } } as unknown as IngredientDb,
     THEIRS,
   );
   assert.equal(out.ail.nutrition?.calories, 999);
